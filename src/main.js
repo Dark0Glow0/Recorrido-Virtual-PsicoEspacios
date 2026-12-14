@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
+import { crearSala } from './world/room.js';
 
 //Variables globales
 const ALTURA_OJOS = 1.65; //Altura de los ojos del usuario promedio en metros
@@ -15,7 +16,7 @@ scene.background = new THREE.Color(0xfbf5f2);
 
 //Camara: Define el punto de vista desde el que se observa la escena
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, ALTURA_OJOS, 5);
+camera.position.set(0, ALTURA_OJOS, 1.34);
 
 //Luces: Iluminan la escena y los objetos
 const hemiLight = new THREE.HemisphereLight(0xffe0c8, 0x5a4636, 1);
@@ -26,9 +27,7 @@ dirLight.position.set(10, 2, 3);
 scene.add(dirLight);
 
 //Geometría: Define la forma de los objetos
-const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({color: 0x7a9e9f}));
-box.position.set(0, 0.5, 0);
-scene.add(box);
+crearSala(scene);
 
 //Animación: Actualiza la escena y la cámara en cada frame
 function animate(){
