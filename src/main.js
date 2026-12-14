@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import './style.css';
 import { crearSala } from './world/room.js';
+import { crearControlesEscritorio, moverRig } from './controls/desktopControls.js';
 
 //Variables globales
 const ALTURA_OJOS = 1.65; //Altura de los ojos del usuario promedio en metros
@@ -16,7 +17,17 @@ scene.background = new THREE.Color(0xfbf5f2);
 
 //Camara: Define el punto de vista desde el que se observa la escena
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, ALTURA_OJOS, 1.34);
+
+//Rig: Permite controlar la cámara con el mouse
+const rig = new THREE.Group();
+rig.position.set(0, 0, 0);
+scene.add(rig);
+
+rig.add(camera);
+camera.position.set(0, ALTURA_OJOS, 0);
+
+//Controles: Permite mover la cámara con el mouse y el teclado
+const { controls, keys } = crearControlesEscritorio(camera, renderer.domElement);
 
 //Luces: Iluminan la escena y los objetos
 const hemiLight = new THREE.HemisphereLight(0xffe0c8, 0x5a4636, 1);
@@ -30,7 +41,14 @@ scene.add(dirLight);
 crearSala(scene);
 
 //Animación: Actualiza la escena y la cámara en cada frame
-function animate(){
+let tiempoAnterior = 0;
+
+function animate(tiempo){
+  const delta = (tiempo - tiempoAnterior) / 1000; // tiempo en segundos
+  tiempoAnterior = tiempo;
+
+  moverRig(rig, camera, keys, delta);  
+
   renderer.render(scene, camera);
 }
 renderer.setAnimationLoop(animate);
