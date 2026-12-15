@@ -16,7 +16,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xfbf5f2);
 
 //Camara: Define el punto de vista desde el que se observa la escena
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
 
 //Rig: Permite controlar la cámara con el mouse
 const rig = new THREE.Group();

@@ -1,9 +1,6 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import { LARGO, ANCHO } from '../world/room';
+import { LARGO, ANCHO } from '../world/room.js';
 import * as THREE from 'three';
-import { Const } from 'three/tsl';
-
-
 
 export function crearControlesEscritorio(camera, domElement) {
     const controls = new PointerLockControls(camera, domElement);
@@ -37,13 +34,32 @@ export function crearControlesEscritorio(camera, domElement) {
     return { controls, keys };
 }
 
-const VELOCIDAD = 1.4; // velocidad de movimiento
+const VELOCIDAD = 1.4; // metros por segundo
 
+// La persona es un círculo de este radio visto desde arriba
 const RADIO_PERSONA = 0.30;
-const X_MAX = 2.50;
-const X_MIN = -2.50;
-const Z_MAX = 1.04;
-const Z_MIN = -1.04;
+
+// Límites de las paredes: cara interior de la pared, menos el radio
+const X_MAX = (ANCHO / 2) - RADIO_PERSONA;   //  2.50
+const X_MIN = -(ANCHO / 2) + RADIO_PERSONA;  // -2.50
+const Z_MAX = (LARGO / 2) - RADIO_PERSONA;   //  1.04
+const Z_MIN = -(LARGO / 2) + RADIO_PERSONA;  // -1.04
+
+// Rectángulos prohibidos: bordes del mueble agrandados con el radio
+const obstaculos = [
+    { nombre: 'Escritorio', xMin: -0.90, xMax: 0.90, zMin: -1.64, zMax: -0.44 },
+    { nombre: 'Sillón',     xMin:  1.70, xMax: 3.10, zMin: -1.30, zMax:  1.30 },
+];
+
+// ¿El punto (x, z) cae dentro de algún obstáculo?
+function chocaConObstaculo(x, z) {
+    for (const obs of obstaculos) {
+        if (x > obs.xMin && x < obs.xMax && z > obs.zMin && z < obs.zMax) {
+            return true;   // chocó con este, no hace falta revisar los demás
+        }
+    }
+    return false;          // revisó todos y no chocó con ninguno
+}
 
 export function moverRig(rig, camera, keys, delta) {
     // Hacia dónde mira la cámara, aplanado sobre el piso
@@ -65,20 +81,23 @@ export function moverRig(rig, camera, keys, delta) {
     // Largo 1, para que la diagonal no sea más rápida
     direccion.normalize();
 
-    // Movemos el rig: dirección × velocidad × tiempo
-    rig.position.addScaledVector(direccion, VELOCIDAD * delta);
+    // Posición de prueba: una copia que movemos sin tocar el rig
+    const siguiente = rig.position.clone();
+    siguiente.addScaledVector(direccion, VELOCIDAD * delta);
 
-    if (rig.position.x > X_MAX) {
-        rig.position.x = X_MAX;
+    // Probar solo el movimiento en X (la z se queda donde está)
+    if (chocaConObstaculo(siguiente.x, rig.position.z) === false) {
+        rig.position.x = siguiente.x;
     }
-    if (rig.position.x < X_MIN) {
-        rig.position.x = X_MIN;
+
+    // Probar solo el movimiento en Z (con la x ya actualizada)
+    if (chocaConObstaculo(rig.position.x, siguiente.z) === false) {
+        rig.position.z = siguiente.z;
     }
-    if (rig.position.z > Z_MAX) {
-        rig.position.z = Z_MAX;
-    }
-    if (rig.position.z < Z_MIN) {
-        rig.position.z = Z_MIN;
-    }
+
+    // Paredes al final: pase lo que pase, nunca se sale de la sala
+    if (rig.position.x > X_MAX) { rig.position.x = X_MAX; }
+    if (rig.position.x < X_MIN) { rig.position.x = X_MIN; }
+    if (rig.position.z > Z_MAX) { rig.position.z = Z_MAX; }
+    if (rig.position.z < Z_MIN) { rig.position.z = Z_MIN; }
 }
-
