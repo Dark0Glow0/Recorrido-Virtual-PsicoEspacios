@@ -1,10 +1,11 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
+import { LARGO, ANCHO } from '../world/room';
 import * as THREE from 'three';
+import { Const } from 'three/tsl';
 
 
 
-export function crearControlesEscritorio(camera, domElement)
-{
+export function crearControlesEscritorio(camera, domElement) {
     const controls = new PointerLockControls(camera, domElement);
 
     // al hacer click en el canvas, se activa el control de puntero
@@ -32,14 +33,19 @@ export function crearControlesEscritorio(camera, domElement)
         if (event.code === 'KeyA') keys.izquierda = false;
         if (event.code === 'KeyD') keys.derecha = false;
     });
-    
+
     return { controls, keys };
 }
 
 const VELOCIDAD = 1.4; // velocidad de movimiento
 
-export function moverRig(rig, camera, keys, delta)
-{
+const RADIO_PERSONA = 0.30;
+const X_MAX = 2.50;
+const X_MIN = -2.50;
+const Z_MAX = 1.04;
+const Z_MIN = -1.04;
+
+export function moverRig(rig, camera, keys, delta) {
     // Hacia dónde mira la cámara, aplanado sobre el piso
     const adelante = new THREE.Vector3();
     camera.getWorldDirection(adelante);
@@ -61,5 +67,18 @@ export function moverRig(rig, camera, keys, delta)
 
     // Movemos el rig: dirección × velocidad × tiempo
     rig.position.addScaledVector(direccion, VELOCIDAD * delta);
+
+    if (rig.position.x > X_MAX) {
+        rig.position.x = X_MAX;
+    }
+    if (rig.position.x < X_MIN) {
+        rig.position.x = X_MIN;
+    }
+    if (rig.position.z > Z_MAX) {
+        rig.position.z = Z_MAX;
+    }
+    if (rig.position.z < Z_MIN) {
+        rig.position.z = Z_MIN;
+    }
 }
 

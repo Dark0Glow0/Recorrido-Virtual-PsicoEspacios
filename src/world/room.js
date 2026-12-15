@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
 // Oficina 2 – Hub París-Londres (medidas interiores, en metros)
-const ANCHO = 5.60;   // eje X
-const LARGO = 2.68;   // eje Z
+export const ANCHO = 5.60;   // eje X
+export const LARGO = 2.68;   // eje Z
 const ALTO = 3.20;    // eje Y
 
 // Grosor de cada muro
