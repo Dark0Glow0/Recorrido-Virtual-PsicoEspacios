@@ -45,4 +45,26 @@ export function crearSala(scene)
     const techo = new THREE.Mesh(new THREE.BoxGeometry(ANCHO, 0.1, LARGO), materialPared);
     techo.position.set(0, ALTO + 0.05, 0);
     scene.add(techo);
+
+    //Escritorio
+    const ESCRITORIO_LARGO = 1.20;
+    const ESCRITORIO_ALTO = 0.75;
+    const ESCRITORIO_FONDO = 0.60;
+
+    const materialEscritorio = new THREE.MeshStandardMaterial({ color: 0x412722 });
+
+    const escritorio = new THREE.Mesh(new THREE.BoxGeometry(ESCRITORIO_LARGO, ESCRITORIO_ALTO, ESCRITORIO_FONDO), materialEscritorio);
+    escritorio.position.set(0, ESCRITORIO_ALTO / 2, -(LARGO / 2) + (ESCRITORIO_FONDO / 2));
+    scene.add(escritorio);
+
+    //Sillon
+    const SILLON_X = 0.8;
+    const SILLON_Y = 0.85;
+    const SILLON_Z = 2;
+
+    const materialSillon = new THREE.MeshStandardMaterial({ color: 0xB9D6F2 });
+
+    const sillon = new THREE.Mesh(new THREE.BoxGeometry(SILLON_X, SILLON_Y, SILLON_Z), materialSillon);
+    sillon.position.set((ANCHO / 2) - (SILLON_X / 2), SILLON_Y / 2, 0);
+    scene.add(sillon);
 }

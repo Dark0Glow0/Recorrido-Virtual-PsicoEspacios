@@ -36,7 +36,7 @@ export function crearControlesEscritorio(camera, domElement)
     return { controls, keys };
 }
 
-const VELOCIDAD = 0.5; // velocidad de movimiento
+const VELOCIDAD = 1.4; // velocidad de movimiento
 
 export function moverRig(rig, camera, keys, delta)
 {
