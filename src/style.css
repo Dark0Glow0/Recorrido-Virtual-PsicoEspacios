@@ -13,9 +13,22 @@ canvas {
   left: 50%;            /* al centro... */
   transform: translateX(-50%);  /* ...centrado de verdad */
   padding: 10px 20px;
-  background: rgba(0, 0, 0, 0.6);  /* fondo negro semitransparente */
-  color: ____;          /* el color del texto: elige uno claro */
+  background: rgba(0, 0, 0, 0.6);  /* fondo negro semitransparente */ 
   font-family: sans-serif;
   border-radius: 8px;
   color: #ffffff;
+}
+
+#info {
+  display: none;          /* oculto al inicio */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);   /* centrado en los dos ejes */
+  max-width: 400px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  font-family: sans-serif;
+  border-radius: 10px;
 }

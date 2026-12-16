@@ -12,6 +12,8 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 document.querySelector('#app').appendChild(renderer.domElement);
 
 const aviso = document.getElementById('aviso');
+const info = document.getElementById('info');
+let cercano = null;
 
 //Escena: Contenedor de objetos, luces y cámaras
 const scene = new THREE.Scene();
@@ -51,10 +53,11 @@ function animate(tiempo) {
 
   moverRig(rig, camera, keys, delta);
 
-  const cercano = muebleMirado(camera);
+  cercano = muebleMirado(camera);
 
   if (cercano === null) {
     aviso.style.display = 'none';
+    info.style.display = 'none';
   }
   if (cercano !== null) {
     aviso.style.display = 'block';
@@ -69,4 +72,12 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+document.addEventListener('keydown', (event) => {
+  console.log('Tecla:', event.code, '· Mirando:', cercano);
+    if (event.code === 'KeyE' && cercano !== null) {
+        info.textContent = cercano.nombre + ': ' + cercano.descripcion;
+        info.style.display = 'block';
+    }
 });
