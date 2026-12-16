@@ -32,3 +32,14 @@ canvas {
   font-family: sans-serif;
   border-radius: 10px;
 }
+
+#mira {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 4px;           /* tamaño del puntito: prueba entre 4 y 8 */
+  height: 4px;          /* igual que el ancho, para que sea redondo */
+  background: #ffffff;        /* color: elige uno que se vea sobre café */
+  border-radius: 50%;      /* 50% = círculo */
+  transform: translate(-50%, -50%);
+}
