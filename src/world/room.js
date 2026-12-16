@@ -60,7 +60,7 @@ export function crearSala(scene) {
     scene.add(escritorio);
     muebles.push({
         nombre: 'Escritorio',
-        descripcion:'Escritorio de trabajo para el profesional, con espacio para computador y documentos.',
+        descripcion: 'Escritorio de trabajo para el profesional, con espacio para computador y documentos.',
         mesh: escritorio,
         xMin: escritorio.position.x - (ESCRITORIO_LARGO / 2),
         xMax: escritorio.position.x + (ESCRITORIO_LARGO / 2),
@@ -81,7 +81,7 @@ export function crearSala(scene) {
     scene.add(sillonIzquierdo);
     muebles.push({
         nombre: 'Sillon Izq',
-        descripcion:'Sillón Izquierdo para pacientes en la zona de atención.',
+        descripcion: 'Sillón Izquierdo para pacientes en la zona de atención.',
         mesh: sillonIzquierdo,
         xMin: sillonIzquierdo.position.x - (SILLON_X / 2),
         xMax: sillonIzquierdo.position.x + (SILLON_X / 2),
@@ -95,7 +95,7 @@ export function crearSala(scene) {
     scene.add(sillonDerecho);
     muebles.push({
         nombre: 'Sillon Der',
-        descripcion:'Sillón Derecho para pacientes en la zona de atención.',
+        descripcion: 'Sillón Derecho para pacientes en la zona de atención.',
         mesh: sillonDerecho,
         xMin: sillonDerecho.position.x - (SILLON_X / 2),
         xMax: sillonDerecho.position.x + (SILLON_X / 2),
@@ -129,11 +129,32 @@ export function crearSala(scene) {
     scene.add(repisa);
     muebles.push({
         nombre: 'Repisa',
-        descripcion:'Repisa para libros, material de apoyo y objetos personales.',
+        descripcion: 'Repisa para libros, material de apoyo y objetos personales.',
         mesh: repisa,
         xMin: repisa.position.x - (REPISA_X / 2),
         xMax: repisa.position.x + (REPISA_X / 2),
         zMin: repisa.position.z - (REPISA_Z / 2),
         zMax: repisa.position.z + (REPISA_Z / 2),
     });
+
+    //plafón del techo
+    const PLAFON_RADIO = 0.30;
+    const PLAFON_ALTO = 0.08;
+
+    //Aro negro
+    const cuerpoPlafon = new THREE.Mesh(new THREE.CylinderGeometry(PLAFON_RADIO, PLAFON_RADIO, PLAFON_ALTO, 32), new THREE.MeshStandardMaterial({ color: 0x1a1a1a }));
+    cuerpoPlafon.position.set(0, ALTO - (PLAFON_ALTO / 2), 0);
+    scene.add(cuerpoPlafon);
+
+    //Disco brillante
+    const discoLuz = new THREE.Mesh(new THREE.CylinderGeometry(PLAFON_RADIO * 0.8, PLAFON_RADIO * 0.8, 0.01, 32), new THREE.MeshBasicMaterial({ color: 0xfff1dd }));
+    discoLuz.position.set(0, ALTO - PLAFON_ALTO, 0);
+    scene.add(discoLuz);
+
+    //La Luz
+    const luzTecho = new THREE.SpotLight(0xffe6c4, 8, 0, Math.PI / 2.5, 0.8, 2);
+    luzTecho.position.set(0, ALTO - PLAFON_ALTO - 0.05, 0);
+    luzTecho.target.position.set(0, 0, 0);
+    scene.add(luzTecho);
+    scene.add(luzTecho.target);
 }
