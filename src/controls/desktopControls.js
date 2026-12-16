@@ -60,6 +60,44 @@ function chocaConObstaculo(x, z) {
     return false;
 }
 
+
+const raycaster = new THREE.Raycaster();
+const CENTRO_PANTALLA = new THREE.Vector2(0, 0);
+const DISTANCIA_MIRADA = 2.0; // metros desde los ojos
+
+export function muebleMirado(camera) {
+    // 1) Apuntar el rayo al centro de la pantalla
+    raycaster.setFromCamera(CENTRO_PANTALLA, camera);
+
+    // 2) Juntar los meshes de todos los muebles en una lista
+    const objetos = [];
+    for (const m of muebles) {
+        objetos.push(m.mesh);
+    }
+
+    // 3) Disparar el rayo
+    const golpes = raycaster.intersectObjects(objetos);
+
+    // 4) ¿No tocó nada? → null
+    if (golpes.length === 0) {
+        return null;
+    }
+
+    // 5) El más cercano. ¿Está demasiado lejos? → null
+    const primero = golpes[0];
+    if (primero.distance > DISTANCIA_MIRADA) {
+        return null;
+    }
+
+    // 6) Buscar qué mueble de la lista tiene ese mesh
+    for (const m of muebles) {
+        if (m.mesh === primero.object) {
+            return m;
+        }
+    }
+    return null;
+}
+
 export function moverRig(rig, camera, keys, delta) {
     // Hacia dónde mira la cámara, aplanado sobre el piso
     const adelante = new THREE.Vector3();

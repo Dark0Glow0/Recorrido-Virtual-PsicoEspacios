@@ -60,6 +60,7 @@ export function crearSala(scene) {
     scene.add(escritorio);
     muebles.push({
         nombre: 'Escritorio',
+        mesh: escritorio,
         xMin: escritorio.position.x - (ESCRITORIO_LARGO / 2),
         xMax: escritorio.position.x + (ESCRITORIO_LARGO / 2),
         zMin: escritorio.position.z - (ESCRITORIO_FONDO / 2),
@@ -79,6 +80,7 @@ export function crearSala(scene) {
     scene.add(sillonIzquierdo);
     muebles.push({
         nombre: 'Sillon Izq',
+        mesh: sillonIzquierdo,
         xMin: sillonIzquierdo.position.x - (SILLON_X / 2),
         xMax: sillonIzquierdo.position.x + (SILLON_X / 2),
         zMin: sillonIzquierdo.position.z - (SILLON_Z / 2),
@@ -91,6 +93,7 @@ export function crearSala(scene) {
     scene.add(sillonDerecho);
     muebles.push({
         nombre: 'Sillon Der',
+        mesh: sillonDerecho,
         xMin: sillonDerecho.position.x - (SILLON_X / 2),
         xMax: sillonDerecho.position.x + (SILLON_X / 2),
         zMin: sillonDerecho.position.z - (SILLON_Z / 2),
@@ -123,6 +126,7 @@ export function crearSala(scene) {
     scene.add(repisa);
     muebles.push({
         nombre: 'Repisa',
+        mesh: repisa,
         xMin: repisa.position.x - (REPISA_X / 2),
         xMax: repisa.position.x + (REPISA_X / 2),
         zMin: repisa.position.z - (REPISA_Z / 2),

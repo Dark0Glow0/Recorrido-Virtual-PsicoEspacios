@@ -6,3 +6,16 @@ body {
 canvas {
   display: block;
 }
+
+#aviso {
+  position: fixed;      /* fijo en la pantalla, encima del canvas */
+  bottom: 40px;         /* separado del borde de abajo */
+  left: 50%;            /* al centro... */
+  transform: translateX(-50%);  /* ...centrado de verdad */
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.6);  /* fondo negro semitransparente */
+  color: ____;          /* el color del texto: elige uno claro */
+  font-family: sans-serif;
+  border-radius: 8px;
+  color: #ffffff;
+}

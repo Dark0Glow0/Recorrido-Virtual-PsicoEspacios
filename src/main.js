@@ -1,15 +1,17 @@
 import * as THREE from 'three';
 import './style.css';
 import { crearSala } from './world/room.js';
-import { crearControlesEscritorio, moverRig } from './controls/desktopControls.js';
+import { crearControlesEscritorio, moverRig, muebleMirado } from './controls/desktopControls.js';
 
 //Variables globales
 const ALTURA_OJOS = 1.60; //Altura de los ojos del usuario promedio en metros
 
 //Renderizado: Dibuja la escena en un canvas 
-const renderer = new THREE.WebGLRenderer({antialias: true});
+const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.querySelector('#app').appendChild(renderer.domElement);
+
+const aviso = document.getElementById('aviso');
 
 //Escena: Contenedor de objetos, luces y cámaras
 const scene = new THREE.Scene();
@@ -43,11 +45,20 @@ crearSala(scene);
 //Animación: Actualiza la escena y la cámara en cada frame
 let tiempoAnterior = 0;
 
-function animate(tiempo){
+function animate(tiempo) {
   const delta = (tiempo - tiempoAnterior) / 1000; // tiempo en segundos
   tiempoAnterior = tiempo;
 
-  moverRig(rig, camera, keys, delta);  
+  moverRig(rig, camera, keys, delta);
+
+  const cercano = muebleMirado(camera);
+
+  if (cercano === null) {
+    aviso.style.display = 'none';
+  }
+  if (cercano !== null) {
+    aviso.style.display = 'block';
+  }
 
   renderer.render(scene, camera);
 }
