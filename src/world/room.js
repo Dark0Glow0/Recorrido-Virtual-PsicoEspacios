@@ -1,20 +1,21 @@
 import * as THREE from 'three';
 
 // Oficina 2 – Hub París-Londres (medidas interiores, en metros)
-export const ANCHO = 5.60;   // eje X
-export const LARGO = 2.68;   // eje Z
+export const ANCHO = 2.68;   // eje X
+export const LARGO = 5.60;   // eje Z
 const ALTO = 3.20;    // eje Y
+
+export const muebles = [];
 
 // Grosor de cada muro
 const GROSOR_IZQUIERDA = 0.40;  // muro exterior
-const GROSOR_DERECHA   = 0.30;  // muro de 30
-const GROSOR_FONDO     = 0.40;  // muro exterior
-const GROSOR_ADELANTE  = 0.20;  // muro interior
+const GROSOR_DERECHA = 0.20;  // muro de 30
+const GROSOR_FONDO = 0.40;  // muro exterior
+const GROSOR_ADELANTE = 0.30;  // muro interior
 
-export function crearSala(scene)
-{
-    const materialPiso = new THREE.MeshStandardMaterial({color: 0xa0714f});
-    const materialPared = new THREE.MeshStandardMaterial({color: 0xfbf5f2});
+export function crearSala(scene) {
+    const materialPiso = new THREE.MeshStandardMaterial({ color: 0xa0714f });
+    const materialPared = new THREE.MeshStandardMaterial({ color: 0xfbf5f2 });
 
     // Piso
     const piso = new THREE.Mesh(new THREE.BoxGeometry(ANCHO, 0.1, LARGO), materialPiso);
@@ -38,7 +39,7 @@ export function crearSala(scene)
 
     //pared derecha
     const paredDerecha = new THREE.Mesh(new THREE.BoxGeometry(GROSOR_DERECHA, ALTO, LARGO), materialPared);
-    paredDerecha.position.set(ANCHO/2 + GROSOR_DERECHA / 2, ALTO/2, 0);
+    paredDerecha.position.set(ANCHO / 2 + GROSOR_DERECHA / 2, ALTO / 2, 0);
     scene.add(paredDerecha);
 
     //Techo
@@ -47,24 +48,84 @@ export function crearSala(scene)
     scene.add(techo);
 
     //Escritorio
-    const ESCRITORIO_LARGO = 1.20;
+    const ESCRITORIO_LARGO = 1.60;
     const ESCRITORIO_ALTO = 0.75;
     const ESCRITORIO_FONDO = 0.60;
+    const ESCRITORIO_SEPARACION = 0.80;
 
     const materialEscritorio = new THREE.MeshStandardMaterial({ color: 0x412722 });
 
     const escritorio = new THREE.Mesh(new THREE.BoxGeometry(ESCRITORIO_LARGO, ESCRITORIO_ALTO, ESCRITORIO_FONDO), materialEscritorio);
-    escritorio.position.set(0, ESCRITORIO_ALTO / 2, -(LARGO / 2) + (ESCRITORIO_FONDO / 2));
+    escritorio.position.set(-(ANCHO / 2) + (ESCRITORIO_LARGO / 2), ESCRITORIO_ALTO / 2, (LARGO / 2) - ESCRITORIO_SEPARACION - (ESCRITORIO_FONDO / 2));
     scene.add(escritorio);
+    muebles.push({
+        nombre: 'Escritorio',
+        xMin: escritorio.position.x - (ESCRITORIO_LARGO / 2),
+        xMax: escritorio.position.x + (ESCRITORIO_LARGO / 2),
+        zMin: escritorio.position.z - (ESCRITORIO_FONDO / 2),
+        zMax: escritorio.position.z + (ESCRITORIO_FONDO / 2),
+    });
 
-    //Sillon
-    const SILLON_X = 0.8;
-    const SILLON_Y = 0.85;
-    const SILLON_Z = 2;
+    //Sillon Izq
+    const SILLON_X = 0.40;
+    const SILLON_Y = 0.80;
+    const SILLON_Z = 1.75;
+    const SILLON_SEPARACION = 0.30;
 
-    const materialSillon = new THREE.MeshStandardMaterial({ color: 0xB9D6F2 });
+    const materialSillones = new THREE.MeshStandardMaterial({ color: 0x96C3CE });
 
-    const sillon = new THREE.Mesh(new THREE.BoxGeometry(SILLON_X, SILLON_Y, SILLON_Z), materialSillon);
-    sillon.position.set((ANCHO / 2) - (SILLON_X / 2), SILLON_Y / 2, 0);
-    scene.add(sillon);
+    const sillonIzquierdo = new THREE.Mesh(new THREE.BoxGeometry(SILLON_X, SILLON_Y, SILLON_Z), materialSillones);
+    sillonIzquierdo.position.set(-(ANCHO / 2) + (SILLON_X / 2), SILLON_Y / 2, -(LARGO / 2) + SILLON_SEPARACION + (SILLON_Z / 2));
+    scene.add(sillonIzquierdo);
+    muebles.push({
+        nombre: 'Sillon Izq',
+        xMin: sillonIzquierdo.position.x - (SILLON_X / 2),
+        xMax: sillonIzquierdo.position.x + (SILLON_X / 2),
+        zMin: sillonIzquierdo.position.z - (SILLON_Z / 2),
+        zMax: sillonIzquierdo.position.z + (SILLON_Z / 2),
+    });
+
+    //Sillon Der
+    const sillonDerecho = new THREE.Mesh(new THREE.BoxGeometry(SILLON_X, SILLON_Y, SILLON_Z), materialSillones);
+    sillonDerecho.position.set((ANCHO / 2) - (SILLON_X / 2), SILLON_Y / 2, -(LARGO / 2) + SILLON_SEPARACION + (SILLON_Z / 2));
+    scene.add(sillonDerecho);
+    muebles.push({
+        nombre: 'Sillon Der',
+        xMin: sillonDerecho.position.x - (SILLON_X / 2),
+        xMax: sillonDerecho.position.x + (SILLON_X / 2),
+        zMin: sillonDerecho.position.z - (SILLON_Z / 2),
+        zMax: sillonDerecho.position.z + (SILLON_Z / 2),
+    });
+
+    //Alfombra (sin collider: se puede pisar)
+    const ALFOMBRA_X = 1.50;
+    const ALFOMBRA_Y = 0.02;
+    const ALFOMBRA_Z = 1.90;
+    const ALFOMBRA_SEPARACION_X = 0.60; // distancia a la pared izquierda
+    const ALFOMBRA_SEPARACION_Z = 0.25; // distancia a la pared del fondo
+
+    const materialAlfombra = new THREE.MeshStandardMaterial({ color: 0xD8A47F });
+
+    const alfombra = new THREE.Mesh(new THREE.BoxGeometry(ALFOMBRA_X, ALFOMBRA_Y, ALFOMBRA_Z), materialAlfombra);
+    alfombra.position.set(-(ANCHO / 2) + ALFOMBRA_SEPARACION_X + (ALFOMBRA_X / 2), ALFOMBRA_Y / 2, -(LARGO / 2) + ALFOMBRA_SEPARACION_Z + (ALFOMBRA_Z / 2));
+    scene.add(alfombra);
+
+    //Repisa
+    const REPISA_X = 1.40;
+    const REPISA_Y = 2.00;
+    const REPISA_Z = 0.40;
+    const REPISA_SEPARACION = 2.50; // distancia a la pared del fondo
+
+    const materialRepisa = new THREE.MeshStandardMaterial({ color: 0x74482F });
+
+    const repisa = new THREE.Mesh(new THREE.BoxGeometry(REPISA_X, REPISA_Y, REPISA_Z), materialRepisa);
+    repisa.position.set(-(ANCHO / 2) + (REPISA_X / 2), REPISA_Y / 2, -(LARGO / 2) + REPISA_SEPARACION + (REPISA_Z / 2));
+    scene.add(repisa);
+    muebles.push({
+        nombre: 'Repisa',
+        xMin: repisa.position.x - (REPISA_X / 2),
+        xMax: repisa.position.x + (REPISA_X / 2),
+        zMin: repisa.position.z - (REPISA_Z / 2),
+        zMax: repisa.position.z + (REPISA_Z / 2),
+    });
 }

@@ -4,7 +4,7 @@ import { crearSala } from './world/room.js';
 import { crearControlesEscritorio, moverRig } from './controls/desktopControls.js';
 
 //Variables globales
-const ALTURA_OJOS = 1.65; //Altura de los ojos del usuario promedio en metros
+const ALTURA_OJOS = 1.60; //Altura de los ojos del usuario promedio en metros
 
 //Renderizado: Dibuja la escena en un canvas 
 const renderer = new THREE.WebGLRenderer({antialias: true});
@@ -20,7 +20,7 @@ const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerH
 
 //Rig: Permite controlar la cámara con el mouse
 const rig = new THREE.Group();
-rig.position.set(0, 0, 0);
+rig.position.set(0.80, 0, 2.40);
 scene.add(rig);
 
 rig.add(camera);

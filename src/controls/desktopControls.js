@@ -1,5 +1,5 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import { LARGO, ANCHO } from '../world/room.js';
+import { LARGO, ANCHO, muebles } from '../world/room.js';
 import * as THREE from 'three';
 
 export function crearControlesEscritorio(camera, domElement) {
@@ -45,20 +45,19 @@ const X_MIN = -(ANCHO / 2) + RADIO_PERSONA;  // -2.50
 const Z_MAX = (LARGO / 2) - RADIO_PERSONA;   //  1.04
 const Z_MIN = -(LARGO / 2) + RADIO_PERSONA;  // -1.04
 
-// Rectángulos prohibidos: bordes del mueble agrandados con el radio
-const obstaculos = [
-    { nombre: 'Escritorio', xMin: -0.90, xMax: 0.90, zMin: -1.64, zMax: -0.44 },
-    { nombre: 'Sillón',     xMin:  1.70, xMax: 3.10, zMin: -1.30, zMax:  1.30 },
-];
-
 // ¿El punto (x, z) cae dentro de algún obstáculo?
 function chocaConObstaculo(x, z) {
-    for (const obs of obstaculos) {
-        if (x > obs.xMin && x < obs.xMax && z > obs.zMin && z < obs.zMax) {
-            return true;   // chocó con este, no hace falta revisar los demás
+    for (const m of muebles) {
+        if (
+            x > m.xMin - RADIO_PERSONA &&
+            x < m.xMax + RADIO_PERSONA &&
+            z > m.zMin - RADIO_PERSONA &&
+            z < m.zMax + RADIO_PERSONA
+        ) {
+            return true;
         }
     }
-    return false;          // revisó todos y no chocó con ninguno
+    return false;
 }
 
 export function moverRig(rig, camera, keys, delta) {
