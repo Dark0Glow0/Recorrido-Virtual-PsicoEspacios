@@ -75,9 +75,13 @@ window.addEventListener('resize', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-  console.log('Tecla:', event.code, '· Mirando:', cercano);
     if (event.code === 'KeyE' && cercano !== null) {
+      if (cercano.accion !== undefined) {
+        cercano.accion();
+    }
+    if (cercano.accion === undefined) {
         info.textContent = cercano.nombre + ': ' + cercano.descripcion;
         info.style.display = 'block';
+    }
     }
 });

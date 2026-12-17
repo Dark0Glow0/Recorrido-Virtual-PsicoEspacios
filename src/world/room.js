@@ -143,7 +143,7 @@ export function crearSala(scene) {
         interactivos.push(m);
     }
 
-        //Placa de la oficina
+    //Placa de la oficina
     const PLACA_X = 0.02;
     const PLACA_Y = 0.20;
     const PLACA_Z = 0.30;
@@ -179,4 +179,23 @@ export function crearSala(scene) {
     luzTecho.target.position.set(0, 0, 0);
     scene.add(luzTecho);
     scene.add(luzTecho.target);
+
+    //Interruptor
+    const INTERRUPTOR_X = 0.02;
+    const INTERRUPTOR_Y = 0.12;
+    const INTERRUPTOR_Z = 0.08;
+
+    const interruptor = new THREE.Mesh(new THREE.BoxGeometry(INTERRUPTOR_X, INTERRUPTOR_Y, INTERRUPTOR_Z), new THREE.MeshStandardMaterial({ color: 0xeeeeed }));
+    interruptor.position.set((ANCHO / 2) - (INTERRUPTOR_X / 2), 1.10, 1.70);
+    scene.add(interruptor);
+
+    interactivos.push({
+    nombre: 'Interruptor',
+    descripcion: 'Enciende o apaga la luz del techo.',
+    mesh: interruptor,
+    accion: () => {
+        luzTecho.visible = !luzTecho.visible;   // si estaba prendida, se apaga, y al revés
+        discoLuz.visible = luzTecho.visible;    // el disco brilla solo si la luz está prendida
+    },
+});
 }
