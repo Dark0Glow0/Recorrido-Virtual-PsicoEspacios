@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import './style.css';
 import { crearSala } from './world/room.js';
-import { crearControlesEscritorio, moverRig, muebleMirado } from './controls/desktopControls.js';
+import { crearControlesEscritorio, moverRig, objetoMirado } from './controls/desktopControls.js';
 
 //Variables globales
 const ALTURA_OJOS = 1.60; //Altura de los ojos del usuario promedio en metros
@@ -53,7 +53,7 @@ function animate(tiempo) {
 
   moverRig(rig, camera, keys, delta);
 
-  cercano = muebleMirado(camera);
+  cercano = objetoMirado(camera);
 
   if (cercano === null) {
     aviso.style.display = 'none';

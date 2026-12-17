@@ -6,6 +6,7 @@ export const LARGO = 5.60;   // eje Z
 const ALTO = 3.20;    // eje Y
 
 export const muebles = [];
+export const interactivos = [];
 
 // Grosor de cada muro
 const GROSOR_IZQUIERDA = 0.40;  // muro exterior
@@ -135,6 +136,27 @@ export function crearSala(scene) {
         xMax: repisa.position.x + (REPISA_X / 2),
         zMin: repisa.position.z - (REPISA_Z / 2),
         zMax: repisa.position.z + (REPISA_Z / 2),
+    });
+
+    // Todos los muebles también se pueden mirar con la E
+    for (const m of muebles) {
+        interactivos.push(m);
+    }
+
+        //Placa de la oficina
+    const PLACA_X = 0.02;
+    const PLACA_Y = 0.20;
+    const PLACA_Z = 0.30;
+
+    const placa = new THREE.Mesh(new THREE.BoxGeometry(PLACA_X, PLACA_Y, PLACA_Z), new THREE.MeshStandardMaterial({ color: 0xC8303F }));
+    placa.position.set((ANCHO / 2) - (PLACA_X / 2), 1.50, 2.00);
+    scene.add(placa);
+
+    // Solo interactiva: NO va en muebles (no choca)
+    interactivos.push({
+        nombre: 'Oficina 2 · PsicoEspacios',
+        descripcion: 'Box de atención en el Hub París-Londres. Mide 5,60 × 2,68 m (unos 15 m²). Cuenta con zona de atención con dos sillones, escritorio de trabajo y repisa.',
+        mesh: placa,
     });
 
     //plafón del techo

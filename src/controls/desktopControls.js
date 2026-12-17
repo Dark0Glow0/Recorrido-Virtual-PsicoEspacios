@@ -1,5 +1,5 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import { LARGO, ANCHO, muebles } from '../world/room.js';
+import { LARGO, ANCHO, muebles, interactivos } from '../world/room.js';
 import * as THREE from 'three';
 
 export function crearControlesEscritorio(camera, domElement) {
@@ -63,15 +63,15 @@ function chocaConObstaculo(x, z) {
 
 const raycaster = new THREE.Raycaster();
 const CENTRO_PANTALLA = new THREE.Vector2(0, 0);
-const DISTANCIA_MIRADA = 2.0; // metros desde los ojos
+const DISTANCIA_MIRADA = 1.5; // metros desde los ojos
 
-export function muebleMirado(camera) {
+export function objetoMirado(camera) {
     // 1) Apuntar el rayo al centro de la pantalla
     raycaster.setFromCamera(CENTRO_PANTALLA, camera);
 
     // 2) Juntar los meshes de todos los muebles en una lista
     const objetos = [];
-    for (const m of muebles) {
+    for (const m of interactivos) {
         objetos.push(m.mesh);
     }
 
@@ -90,7 +90,7 @@ export function muebleMirado(camera) {
     }
 
     // 6) Buscar qué mueble de la lista tiene ese mesh
-    for (const m of muebles) {
+    for (const m of interactivos) {
         if (m.mesh === primero.object) {
             return m;
         }
