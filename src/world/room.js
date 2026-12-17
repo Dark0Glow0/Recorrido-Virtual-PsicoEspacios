@@ -10,7 +10,7 @@ export const interactivos = [];
 
 // Grosor de cada muro
 const GROSOR_IZQUIERDA = 0.40;  // muro exterior
-const GROSOR_DERECHA = 0.20;  // muro de 30
+const GROSOR_DERECHA = 0.20;  // muro de 20
 const GROSOR_FONDO = 0.40;  // muro exterior
 const GROSOR_ADELANTE = 0.30;  // muro interior
 
@@ -28,6 +28,7 @@ export function crearSala(scene) {
     const VENTANA_ALTO = 1.30;
     const VENTANA_ALFEIZAR = 0.90;     // altura desde el piso
     const VENTANA_SEPARACION = 0.60;   // desde la pared izquierda
+    const SOLAPE = 0.01;
 
     // Bordes (los mismos que calculaste)
     const PARED_X_INICIO = -(ANCHO / 2) - GROSOR_IZQUIERDA;
@@ -37,35 +38,35 @@ export function crearSala(scene) {
     const VENTANA_Y_FIN = VENTANA_ALFEIZAR + VENTANA_ALTO;
     const FONDO_Z = -(LARGO / 2) - (GROSOR_FONDO / 2);
 
-    const anchoIzquierda = VENTANA_X_INICIO - PARED_X_INICIO;
+    const anchoIzquierda = VENTANA_X_INICIO - PARED_X_INICIO + SOLAPE;
     const fondoIzquierda = new THREE.Mesh(new THREE.BoxGeometry(anchoIzquierda, ALTO, GROSOR_FONDO), materialPared);
     fondoIzquierda.position.set(PARED_X_INICIO + (anchoIzquierda / 2), ALTO / 2, FONDO_Z);
     scene.add(fondoIzquierda);
 
-    const anchoDerecha = PARED_X_FIN - VENTANA_X_FIN;
+    const anchoDerecha = PARED_X_FIN - VENTANA_X_FIN + SOLAPE;
     const fondoDerecha = new THREE.Mesh(new THREE.BoxGeometry(anchoDerecha, ALTO, GROSOR_FONDO), materialPared);
-    fondoDerecha.position.set(VENTANA_X_FIN + (anchoDerecha / 2), ALTO / 2, FONDO_Z);
+    fondoDerecha.position.set(VENTANA_X_FIN - SOLAPE + (anchoDerecha / 2), ALTO / 2, FONDO_Z);
     scene.add(fondoDerecha);
 
     const fondoAbajo = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, VENTANA_ALFEIZAR, GROSOR_FONDO), materialPared);
     fondoAbajo.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_ALFEIZAR / 2, FONDO_Z);
     scene.add(fondoAbajo);
 
-    const altoArriba = ALTO - VENTANA_Y_FIN;          
-    const fondoArriba = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, altoArriba, GROSOR_FONDO),materialPared);
+    const altoArriba = ALTO - VENTANA_Y_FIN;
+    const fondoArriba = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, altoArriba, GROSOR_FONDO), materialPared);
     fondoArriba.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_Y_FIN + (altoArriba / 2), FONDO_Z);
     scene.add(fondoArriba);
 
     //Vidrio de la ventana
     const VIDRIO_GROSOR = 0.01;
 
-    const vidrio = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, VENTANA_ALTO, VIDRIO_GROSOR), new THREE.MeshStandardMaterial({ color: 0xbfd9e6, transparent: true, opacity: 0.25}));
+    const vidrio = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, VENTANA_ALTO, VIDRIO_GROSOR), new THREE.MeshStandardMaterial({ color: 0xbfd9e6, transparent: true, opacity: 0.25 }));
     vidrio.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_ALFEIZAR + (VENTANA_ALTO / 2), FONDO_Z);
     scene.add(vidrio);
 
     //pared de adelante
     const paredAdelante = new THREE.Mesh(new THREE.BoxGeometry(ANCHO + GROSOR_IZQUIERDA + GROSOR_DERECHA, ALTO, GROSOR_ADELANTE), materialPared);
-    paredAdelante.position.set(0, ALTO / 2, LARGO / 2 + GROSOR_ADELANTE / 2);
+    paredAdelante.position.set((PARED_X_INICIO + PARED_X_FIN) / 2, ALTO / 2, LARGO / 2 + GROSOR_ADELANTE / 2);
     scene.add(paredAdelante);
 
     //pared izquierda
@@ -79,8 +80,8 @@ export function crearSala(scene) {
     scene.add(paredDerecha);
 
     //Techo
-    const techo = new THREE.Mesh(new THREE.BoxGeometry(ANCHO, 0.1, LARGO), materialPared);
-    techo.position.set(0, ALTO + 0.05, 0);
+    const techo = new THREE.Mesh(new THREE.BoxGeometry(PARED_X_FIN - PARED_X_INICIO, 0.1, LARGO + GROSOR_FONDO + GROSOR_ADELANTE), materialPared);
+    techo.position.set((PARED_X_INICIO + PARED_X_FIN) / 2, ALTO + 0.05, (GROSOR_ADELANTE - GROSOR_FONDO) / 2);
     scene.add(techo);
 
     //Escritorio

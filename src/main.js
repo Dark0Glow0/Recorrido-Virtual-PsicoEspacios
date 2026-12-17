@@ -11,6 +11,7 @@ const ALTURA_OJOS = 1.60; //Altura de los ojos del usuario promedio en metros
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
 renderer.toneMappingExposure = 1.0;
 document.querySelector('#app').appendChild(renderer.domElement);
 
@@ -26,7 +27,7 @@ const sky = new Sky();
 sky.scale.setScalar(900);
 scene.add(sky);
 
-const ELEVACION_SOL = 15;
+const ELEVACION_SOL = 40;
 const AZIMUT_SOL = 180;
 
 const sol = new THREE.Vector3();
@@ -53,11 +54,30 @@ const hemiLight = new THREE.HemisphereLight(0xffe0c8, 0xb8a48f, 1);
 scene.add(hemiLight);
 
 const dirLight = new THREE.DirectionalLight(0xffd2a1, 2.5);
-dirLight.position.set(10, 2, 3);
+dirLight.position.copy(sol).multiplyScalar(10);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(2048, 2048);
+
+dirLight.shadow.camera.left = -6;
+dirLight.shadow.camera.right = 6;
+dirLight.shadow.camera.top = 6;
+dirLight.shadow.camera.bottom = -6;
+dirLight.shadow.normalBias = 0.02;
+
 scene.add(dirLight);
 
 //Geometría: Define la forma de los objetos
 crearSala(scene);
+scene.traverse((objeto) => {
+  if(objeto.isMesh && objeto !== sky){
+    objeto.castShadow = true;
+    objeto.receiveShadow = true;
+
+    if(objeto.material.transparent){
+      objeto.castShadow = false;
+    }
+  }
+});
 
 //Animación: Actualiza la escena y la cámara en cada frame
 let tiempoAnterior = 0;
