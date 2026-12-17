@@ -23,10 +23,38 @@ export function crearSala(scene) {
     piso.position.set(0, -0.05, 0);
     scene.add(piso);
 
-    //pared del fondo
-    const paredFondo = new THREE.Mesh(new THREE.BoxGeometry(ANCHO + GROSOR_IZQUIERDA + GROSOR_DERECHA, ALTO, GROSOR_FONDO), materialPared);
-    paredFondo.position.set(0, ALTO / 2, -(LARGO / 2 + GROSOR_FONDO / 2));
-    scene.add(paredFondo);
+    //Ventana en la pared del fondo
+    const VENTANA_ANCHO = 1.20;
+    const VENTANA_ALTO = 1.30;
+    const VENTANA_ALFEIZAR = 0.90;     // altura desde el piso
+    const VENTANA_SEPARACION = 0.60;   // desde la pared izquierda
+
+    // Bordes (los mismos que calculaste)
+    const PARED_X_INICIO = -(ANCHO / 2) - GROSOR_IZQUIERDA;
+    const PARED_X_FIN = (ANCHO / 2) + GROSOR_DERECHA;
+    const VENTANA_X_INICIO = -(ANCHO / 2) + VENTANA_SEPARACION;
+    const VENTANA_X_FIN = VENTANA_X_INICIO + VENTANA_ANCHO;
+    const VENTANA_Y_FIN = VENTANA_ALFEIZAR + VENTANA_ALTO;
+    const FONDO_Z = -(LARGO / 2) - (GROSOR_FONDO / 2);
+
+    const anchoIzquierda = VENTANA_X_INICIO - PARED_X_INICIO;
+    const fondoIzquierda = new THREE.Mesh(new THREE.BoxGeometry(anchoIzquierda, ALTO, GROSOR_FONDO), materialPared);
+    fondoIzquierda.position.set(PARED_X_INICIO + (anchoIzquierda / 2), ALTO / 2, FONDO_Z);
+    scene.add(fondoIzquierda);
+
+    const anchoDerecha = PARED_X_FIN - VENTANA_X_FIN;
+    const fondoDerecha = new THREE.Mesh(new THREE.BoxGeometry(anchoDerecha, ALTO, GROSOR_FONDO), materialPared);
+    fondoDerecha.position.set(VENTANA_X_FIN + (anchoDerecha / 2), ALTO / 2, FONDO_Z);
+    scene.add(fondoDerecha);
+
+    const fondoAbajo = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, VENTANA_ALFEIZAR, GROSOR_FONDO), materialPared);
+    fondoAbajo.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_ALFEIZAR / 2, FONDO_Z);
+    scene.add(fondoAbajo);
+
+    const altoArriba = ALTO - VENTANA_Y_FIN;          
+    const fondoArriba = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, altoArriba, GROSOR_FONDO),materialPared);
+    fondoArriba.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_Y_FIN + (altoArriba / 2), FONDO_Z);
+    scene.add(fondoArriba);
 
     //pared de adelante
     const paredAdelante = new THREE.Mesh(new THREE.BoxGeometry(ANCHO + GROSOR_IZQUIERDA + GROSOR_DERECHA, ALTO, GROSOR_ADELANTE), materialPared);
@@ -190,12 +218,12 @@ export function crearSala(scene) {
     scene.add(interruptor);
 
     interactivos.push({
-    nombre: 'Interruptor',
-    descripcion: 'Enciende o apaga la luz del techo.',
-    mesh: interruptor,
-    accion: () => {
-        luzTecho.visible = !luzTecho.visible;   // si estaba prendida, se apaga, y al revés
-        discoLuz.visible = luzTecho.visible;    // el disco brilla solo si la luz está prendida
-    },
-});
+        nombre: 'Interruptor',
+        descripcion: 'Enciende o apaga la luz del techo.',
+        mesh: interruptor,
+        accion: () => {
+            luzTecho.visible = !luzTecho.visible;   // si estaba prendida, se apaga, y al revés
+            discoLuz.visible = luzTecho.visible;    // el disco brilla solo si la luz está prendida
+        },
+    });
 }
