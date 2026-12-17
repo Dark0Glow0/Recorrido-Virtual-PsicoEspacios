@@ -56,6 +56,13 @@ export function crearSala(scene) {
     fondoArriba.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_Y_FIN + (altoArriba / 2), FONDO_Z);
     scene.add(fondoArriba);
 
+    //Vidrio de la ventana
+    const VIDRIO_GROSOR = 0.01;
+
+    const vidrio = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, VENTANA_ALTO, VIDRIO_GROSOR), new THREE.MeshStandardMaterial({ color: 0xbfd9e6, transparent: true, opacity: 0.25}));
+    vidrio.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_ALFEIZAR + (VENTANA_ALTO / 2), FONDO_Z);
+    scene.add(vidrio);
+
     //pared de adelante
     const paredAdelante = new THREE.Mesh(new THREE.BoxGeometry(ANCHO + GROSOR_IZQUIERDA + GROSOR_DERECHA, ALTO, GROSOR_ADELANTE), materialPared);
     paredAdelante.position.set(0, ALTO / 2, LARGO / 2 + GROSOR_ADELANTE / 2);
@@ -82,7 +89,7 @@ export function crearSala(scene) {
     const ESCRITORIO_FONDO = 0.60;
     const ESCRITORIO_SEPARACION = 0.80;
 
-    const materialEscritorio = new THREE.MeshStandardMaterial({ color: 0x412722 });
+    const materialEscritorio = new THREE.MeshStandardMaterial({ color: 0x8C8279 });
 
     const escritorio = new THREE.Mesh(new THREE.BoxGeometry(ESCRITORIO_LARGO, ESCRITORIO_ALTO, ESCRITORIO_FONDO), materialEscritorio);
     escritorio.position.set(-(ANCHO / 2) + (ESCRITORIO_LARGO / 2), ESCRITORIO_ALTO / 2, (LARGO / 2) - ESCRITORIO_SEPARACION - (ESCRITORIO_FONDO / 2));
@@ -151,7 +158,7 @@ export function crearSala(scene) {
     const REPISA_Z = 0.40;
     const REPISA_SEPARACION = 2.50; // distancia a la pared del fondo
 
-    const materialRepisa = new THREE.MeshStandardMaterial({ color: 0x74482F });
+    const materialRepisa = new THREE.MeshStandardMaterial({ color: 0xA67B5B });
 
     const repisa = new THREE.Mesh(new THREE.BoxGeometry(REPISA_X, REPISA_Y, REPISA_Z), materialRepisa);
     repisa.position.set(-(ANCHO / 2) + (REPISA_X / 2), REPISA_Y / 2, -(LARGO / 2) + REPISA_SEPARACION + (REPISA_Z / 2));

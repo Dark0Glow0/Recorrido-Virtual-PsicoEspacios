@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
+import { Sky } from 'three/addons/objects/Sky.js'
 import { crearSala } from './world/room.js';
 import { crearControlesEscritorio, moverRig, objetoMirado } from './controls/desktopControls.js';
 
@@ -9,6 +10,8 @@ const ALTURA_OJOS = 1.60; //Altura de los ojos del usuario promedio en metros
 //Renderizado: Dibuja la escena en un canvas 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
 document.querySelector('#app').appendChild(renderer.domElement);
 
 const aviso = document.getElementById('aviso');
@@ -17,7 +20,19 @@ let cercano = null;
 
 //Escena: Contenedor de objetos, luces y cámaras
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xfbf5f2);
+
+//Cielo
+const sky = new Sky();
+sky.scale.setScalar(900);
+scene.add(sky);
+
+const ELEVACION_SOL = 15;
+const AZIMUT_SOL = 180;
+
+const sol = new THREE.Vector3();
+sol.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - ELEVACION_SOL), THREE.MathUtils.degToRad(AZIMUT_SOL));
+sky.material.uniforms.sunPosition.value.copy(sol);
+sky.material.uniforms.turbidity.value = 1;
 
 //Camara: Define el punto de vista desde el que se observa la escena
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -34,7 +49,7 @@ camera.position.set(0, ALTURA_OJOS, 0);
 const { controls, keys } = crearControlesEscritorio(camera, renderer.domElement);
 
 //Luces: Iluminan la escena y los objetos
-const hemiLight = new THREE.HemisphereLight(0xffe0c8, 0x5a4636, 1);
+const hemiLight = new THREE.HemisphereLight(0xffe0c8, 0xb8a48f, 1);
 scene.add(hemiLight);
 
 const dirLight = new THREE.DirectionalLight(0xffd2a1, 2.5);
