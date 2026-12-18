@@ -19,10 +19,10 @@ const GROSOR_ADELANTE = 0.30;  // muro interior
 
 export function crearSala(scene) {
 
-    function cargarModelo(ruta, x, y){
+    function cargarModelo(ruta, x, y, z){
         loader.load(ruta, (gltf) => {
             const modelo = gltf.scene;
-            modelo.position.set(x, 0, y);
+            modelo.position.set(x, y, z);
             modelo.traverse((objeto) => {
                 if(objeto.isMesh) {
                     objeto.castShadow = true;
@@ -113,6 +113,9 @@ export function crearSala(scene) {
     const escritorio = new THREE.Mesh(new THREE.BoxGeometry(ESCRITORIO_LARGO, ESCRITORIO_ALTO, ESCRITORIO_FONDO), materialEscritorio);
     escritorio.position.set(-(ANCHO / 2) + (ESCRITORIO_LARGO / 2), ESCRITORIO_ALTO / 2, (LARGO / 2) - ESCRITORIO_SEPARACION - (ESCRITORIO_FONDO / 2));
     scene.add(escritorio);
+
+    escritorio.visible = false;
+    cargarModelo('/models/Mesa.glb', escritorio.position.x, 0, escritorio.position.z);
     muebles.push({
         nombre: 'Escritorio',
         descripcion: 'Escritorio de trabajo para el profesional, con espacio para computador y documentos.',
@@ -164,12 +167,12 @@ export function crearSala(scene) {
     const ALFOMBRA_SEPARACION_X = 0.60; // distancia a la pared izquierda
     const ALFOMBRA_SEPARACION_Z = 0.25; // distancia a la pared del fondo
 
-    cargarModelo('/models/Alfombra.glb', -(ANCHO / 2) + ALFOMBRA_SEPARACION_X + (ALFOMBRA_X / 2), -(LARGO / 2) + ALFOMBRA_SEPARACION_Z + (ALFOMBRA_Z / 2));
+    cargarModelo('/models/Alfombra.glb', -(ANCHO / 2) + ALFOMBRA_SEPARACION_X + (ALFOMBRA_X / 2), 0, -(LARGO / 2) + ALFOMBRA_SEPARACION_Z + (ALFOMBRA_Z / 2));
 
     //Repisa
     const REPISA_X = 1.40;
-    const REPISA_Y = 2.00;
-    const REPISA_Z = 0.40;
+    const REPISA_Y = 1.40;
+    const REPISA_Z = 0.65;
     const REPISA_SEPARACION = 2.50; // distancia a la pared del fondo
 
     const materialRepisa = new THREE.MeshStandardMaterial({ color: 0xA67B5B });
@@ -177,6 +180,11 @@ export function crearSala(scene) {
     const repisa = new THREE.Mesh(new THREE.BoxGeometry(REPISA_X, REPISA_Y, REPISA_Z), materialRepisa);
     repisa.position.set(-(ANCHO / 2) + (REPISA_X / 2), REPISA_Y / 2, -(LARGO / 2) + REPISA_SEPARACION + (REPISA_Z / 2));
     scene.add(repisa);
+
+    repisa.visible = false;
+    cargarModelo('/models/Cajon.glb', repisa.position.x, 0, repisa.position.z);
+    cargarModelo('/models/Librera.glb', repisa.position.x, REPISA_Y / 2, repisa.position.z);
+    cargarModelo('/models/Libros.glb', repisa.position.x, REPISA_Y / 2, repisa.position.z);
     muebles.push({
         nombre: 'Repisa',
         descripcion: 'Repisa para libros, material de apoyo y objetos personales.',
