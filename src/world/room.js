@@ -102,6 +102,7 @@ export function crearSala(scene) {
 
     interactivos.push({
         nombre: 'Cortina',
+        aviso: 'E para subir o bajar la cortina',
         descripcion: 'Sube o Baja la cortina',
         mesh: cortina,
         accion: function () {
@@ -296,6 +297,7 @@ export function crearSala(scene) {
     // Solo interactiva: NO va en muebles (no choca)
     interactivos.push({
         nombre: 'Oficina 2 · PsicoEspacios',
+        aviso: 'E para leer la información de la habitación',
         descripcion: ' Box de atención en el Hub París-Londres. Mide 5,60 × 2,68 m (unos 15 m²). Cuenta con zona de atención con dos sillones, escritorio de trabajo y repisa.',
         mesh: placa,
     });
@@ -332,6 +334,7 @@ export function crearSala(scene) {
 
     interactivos.push({
         nombre: 'Interruptor',
+        aviso: 'E para prender/apagar la luz',
         descripcion: 'Enciende o apaga la luz del techo.',
         mesh: interruptor,
         accion: () => {

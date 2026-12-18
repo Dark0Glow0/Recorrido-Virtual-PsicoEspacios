@@ -96,6 +96,12 @@ function animate(tiempo) {
   }
   if (cercano !== null) {
     aviso.style.display = 'block';
+    if(cercano.aviso) {
+      aviso.textContent = cercano.aviso;
+    }
+    else {
+      aviso.textContent = 'Presiona E para ver la información';
+    }
   }
 
   for (const obj of interactivos) {
