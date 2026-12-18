@@ -17,6 +17,10 @@ document.querySelector('#app').appendChild(renderer.domElement);
 
 const aviso = document.getElementById('aviso');
 const info = document.getElementById('info');
+const infoTitulo = document.getElementById('info-titulo');
+const infoTexto = document.getElementById('info-texto');
+const mira = document.getElementById('mira');
+let panelAbierto = false;
 let cercano = null;
 
 //Escena: Contenedor de objetos, luces y cámaras
@@ -69,11 +73,11 @@ scene.add(dirLight);
 //Geometría: Define la forma de los objetos
 crearSala(scene);
 scene.traverse((objeto) => {
-  if(objeto.isMesh && objeto !== sky){
+  if (objeto.isMesh && objeto !== sky) {
     objeto.castShadow = true;
     objeto.receiveShadow = true;
 
-    if(objeto.material.transparent){
+    if (objeto.material.transparent) {
       objeto.castShadow = false;
     }
   }
@@ -86,29 +90,30 @@ function animate(tiempo) {
   const delta = (tiempo - tiempoAnterior) / 1000; // tiempo en segundos
   tiempoAnterior = tiempo;
 
-  moverRig(rig, camera, keys, delta);
-
-  cercano = objetoMirado(camera);
-
-  if (cercano === null) {
-    aviso.style.display = 'none';
-    info.style.display = 'none';
-  }
-  if (cercano !== null) {
-    aviso.style.display = 'block';
-    if(cercano.aviso) {
-      aviso.textContent = cercano.aviso;
-    }
-    else {
-      aviso.textContent = 'Presiona E para ver la información';
-    }
-  }
-
   for (const obj of interactivos) {
     if (obj.actualizar) {
-        obj.actualizar(delta);
+      obj.actualizar(delta);
     }
-}
+  }
+
+  if (panelAbierto === false) {
+    moverRig(rig, camera, keys, delta);
+    cercano = objetoMirado(camera);
+
+    if (cercano === null) {
+      aviso.style.display = 'none';
+      info.style.display = 'none';
+    }
+    if (cercano !== null) {
+      aviso.style.display = 'block';
+      if (cercano.aviso) {
+        aviso.textContent = cercano.aviso;
+      }
+      else {
+        aviso.textContent = 'Presiona E para ver la información';
+      }
+    }
+  }
 
   renderer.render(scene, camera);
 }
@@ -122,13 +127,29 @@ window.addEventListener('resize', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-    if (event.code === 'KeyE' && cercano !== null) {
-      if (cercano.accion !== undefined) {
-        cercano.accion();
+  if (event.code === 'KeyE') {
+    if (panelAbierto === true) {
+      // cerrar el panel
+      info.style.display = 'none';
+      mira.style.display = 'block';
+      controls.enabled = true;
+      panelAbierto = false;
+    } else {
+      if (cercano !== null) {
+        if (cercano.accion !== undefined) {
+          cercano.accion();
+        }
+        if (cercano.accion === undefined) {
+          // abrir el panel
+          infoTitulo.textContent = cercano.nombre;
+          infoTexto.textContent = cercano.descripcion;
+          info.style.display = 'block';
+          mira.style.display = 'none';
+          controls.enabled = false;
+          aviso.style.display = 'none';
+          panelAbierto = true;
+        }
+      }
     }
-    if (cercano.accion === undefined) {
-        info.textContent = cercano.nombre + ': ' + cercano.descripcion;
-        info.style.display = 'block';
-    }
-    }
+  }
 });

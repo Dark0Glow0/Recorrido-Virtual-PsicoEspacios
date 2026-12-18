@@ -200,7 +200,7 @@ export function crearSala(scene) {
     sillonIzquierdo.position.set(-(ANCHO / 2) + (SILLON_X / 2), SILLON_Y / 2, -(LARGO / 2) + SILLON_SEPARACION + (SILLON_Z / 2));
     scene.add(sillonIzquierdo);
     muebles.push({
-        nombre: 'Sillon Izq',
+        nombre: 'Sillon Izquierdo',
         descripcion: ' Sillón Izquierdo para pacientes en la zona de atención.',
         mesh: sillonIzquierdo,
         xMin: sillonIzquierdo.position.x - (SILLON_X / 2),
@@ -214,7 +214,7 @@ export function crearSala(scene) {
     sillonDerecho.position.set((ANCHO / 2) - (SILLON_X / 2), SILLON_Y / 2, -(LARGO / 2) + SILLON_SEPARACION + (SILLON_Z / 2));
     scene.add(sillonDerecho);
     muebles.push({
-        nombre: 'Sillon Der',
+        nombre: 'Sillon Derecho',
         descripcion: ' Sillón Derecho para pacientes en la zona de atención.',
         mesh: sillonDerecho,
         xMin: sillonDerecho.position.x - (SILLON_X / 2),
