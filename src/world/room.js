@@ -20,7 +20,7 @@ const GROSOR_ADELANTE = 0.30;  // muro interior
 export function crearSala(scene) {
 
     function cargarModelo(ruta, x, y, z) {
-        loader.load(ruta, (gltf) => {
+        loader.load(import.meta.env.BASE_URL + ruta, (gltf) => {
             const modelo = gltf.scene;
             modelo.position.set(x, y, z);
             modelo.traverse((objeto) => {
@@ -177,7 +177,7 @@ export function crearSala(scene) {
     scene.add(escritorio);
 
     escritorio.visible = false;
-    cargarModelo('/models/Mesa.glb', escritorio.position.x, 0, escritorio.position.z);
+    cargarModelo('models/Mesa.glb', escritorio.position.x, 0, escritorio.position.z);
     muebles.push({
         nombre: 'Escritorio',
         descripcion: ' Escritorio de trabajo para el profesional, con espacio para computador y documentos.',
@@ -229,7 +229,7 @@ export function crearSala(scene) {
     const ALFOMBRA_SEPARACION_X = 0.60; // distancia a la pared izquierda
     const ALFOMBRA_SEPARACION_Z = 0.25; // distancia a la pared del fondo
 
-    cargarModelo('/models/Alfombra.glb', -(ANCHO / 2) + ALFOMBRA_SEPARACION_X + (ALFOMBRA_X / 2), 0, -(LARGO / 2) + ALFOMBRA_SEPARACION_Z + (ALFOMBRA_Z / 2));
+    cargarModelo('models/Alfombra.glb', -(ANCHO / 2) + ALFOMBRA_SEPARACION_X + (ALFOMBRA_X / 2), 0, -(LARGO / 2) + ALFOMBRA_SEPARACION_Z + (ALFOMBRA_Z / 2));
 
     //Repisa
     const REPISA_X = 1.40;
@@ -244,12 +244,12 @@ export function crearSala(scene) {
     scene.add(repisa);
 
     repisa.visible = false;
-    cargarModelo('/models/Cajon.glb', repisa.position.x, 0, repisa.position.z);
-    cargarModelo('/models/Librera.glb', repisa.position.x, REPISA_Y / 2, repisa.position.z);
-    cargarModelo('/models/Libros.glb', repisa.position.x, REPISA_Y / 2, repisa.position.z);
+    cargarModelo('models/Cajon.glb', repisa.position.x, 0, repisa.position.z);
+    cargarModelo('models/Librera.glb', repisa.position.x, REPISA_Y / 2, repisa.position.z);
+    cargarModelo('models/Libros.glb', repisa.position.x, REPISA_Y / 2, repisa.position.z);
     muebles.push({
-        nombre: 'Repisa',
-        descripcion: ' Repisa para libros, material de apoyo y objetos personales.',
+        nombre: 'Cajonera y estantería',
+        descripcion: ' Cajonera de cuatro cajones para guardar material de trabajo, con una estantería encima para libros y objetos de apoyo.',
         mesh: repisa,
         xMin: repisa.position.x - (REPISA_X / 2),
         xMax: repisa.position.x + (REPISA_X / 2),
@@ -269,7 +269,7 @@ export function crearSala(scene) {
     scene.add(pufs);
     pufs.visible = false;
 
-    cargarModelo('/models/Circular.glb', pufs.position.x, 0, pufs.position.z);
+    cargarModelo('models/Circular.glb', pufs.position.x, 0, pufs.position.z);
     muebles.push({
         nombre: 'Pufs',
         mesh: pufs,
