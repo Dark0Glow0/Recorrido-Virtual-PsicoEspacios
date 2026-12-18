@@ -6,6 +6,9 @@ import { crearControlesEscritorio, moverRig, objetoMirado } from './controls/des
 
 //Variables globales
 const ALTURA_OJOS = 1.60; //Altura de los ojos del usuario promedio en metros
+const VELOCIDAD_LETRAS = 40;   // letras por segundo
+let textoCompleto = '';
+let letrasMostradas = 0;
 
 //Renderizado: Dibuja la escena en un canvas 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -96,13 +99,19 @@ function animate(tiempo) {
     }
   }
 
+  if (panelAbierto === true && letrasMostradas < textoCompleto.length) {
+    letrasMostradas = letrasMostradas + VELOCIDAD_LETRAS * delta;
+    if (letrasMostradas > 0) {
+        infoTexto.textContent = textoCompleto.slice(0, Math.floor(letrasMostradas));
+    }
+}
+
   if (panelAbierto === false) {
     moverRig(rig, camera, keys, delta);
     cercano = objetoMirado(camera);
 
     if (cercano === null) {
       aviso.style.display = 'none';
-      info.style.display = 'none';
     }
     if (cercano !== null) {
       aviso.style.display = 'block';
@@ -130,7 +139,7 @@ document.addEventListener('keydown', (event) => {
   if (event.code === 'KeyE') {
     if (panelAbierto === true) {
       // cerrar el panel
-      info.style.display = 'none';
+      info.classList.remove('abierto');
       mira.style.display = 'block';
       controls.enabled = true;
       panelAbierto = false;
@@ -142,8 +151,10 @@ document.addEventListener('keydown', (event) => {
         if (cercano.accion === undefined) {
           // abrir el panel
           infoTitulo.textContent = cercano.nombre;
-          infoTexto.textContent = cercano.descripcion;
-          info.style.display = 'block';
+          textoCompleto = cercano.descripcion;
+          letrasMostradas = -12;
+          infoTexto.textContent = '';
+          info.classList.add('abierto');
           mira.style.display = 'none';
           controls.enabled = false;
           aviso.style.display = 'none';

@@ -20,17 +20,25 @@ canvas {
 }
 
 #info {
-  display: none;
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  opacity: 0;
+  visibility: hidden;  
+  transform: translate(-50%, -40%);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
   max-width: 420px;
   padding: 24px 28px;
   background: #FCEFE7;                 /* fondo de tarjeta */
   border-left: 6px solid #FDD8D0;      /* franja de acento con el rojo de marca */
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);   /* sombra suave para que flote */
+}
+
+#info.abierto {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);        /* su lugar final, centrado */
 }
 
 #info-titulo {
