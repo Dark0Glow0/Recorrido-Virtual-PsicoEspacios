@@ -118,7 +118,7 @@ export function crearSala(scene) {
     cargarModelo('/models/Mesa.glb', escritorio.position.x, 0, escritorio.position.z);
     muebles.push({
         nombre: 'Escritorio',
-        descripcion: 'Escritorio de trabajo para el profesional, con espacio para computador y documentos.',
+        descripcion: ' Escritorio de trabajo para el profesional, con espacio para computador y documentos.',
         mesh: escritorio,
         xMin: escritorio.position.x - (ESCRITORIO_LARGO / 2),
         xMax: escritorio.position.x + (ESCRITORIO_LARGO / 2),
@@ -139,7 +139,7 @@ export function crearSala(scene) {
     scene.add(sillonIzquierdo);
     muebles.push({
         nombre: 'Sillon Izq',
-        descripcion: 'Sillón Izquierdo para pacientes en la zona de atención.',
+        descripcion: ' Sillón Izquierdo para pacientes en la zona de atención.',
         mesh: sillonIzquierdo,
         xMin: sillonIzquierdo.position.x - (SILLON_X / 2),
         xMax: sillonIzquierdo.position.x + (SILLON_X / 2),
@@ -153,7 +153,7 @@ export function crearSala(scene) {
     scene.add(sillonDerecho);
     muebles.push({
         nombre: 'Sillon Der',
-        descripcion: 'Sillón Derecho para pacientes en la zona de atención.',
+        descripcion: ' Sillón Derecho para pacientes en la zona de atención.',
         mesh: sillonDerecho,
         xMin: sillonDerecho.position.x - (SILLON_X / 2),
         xMax: sillonDerecho.position.x + (SILLON_X / 2),
@@ -187,12 +187,35 @@ export function crearSala(scene) {
     cargarModelo('/models/Libros.glb', repisa.position.x, REPISA_Y / 2, repisa.position.z);
     muebles.push({
         nombre: 'Repisa',
-        descripcion: 'Repisa para libros, material de apoyo y objetos personales.',
+        descripcion: ' Repisa para libros, material de apoyo y objetos personales.',
         mesh: repisa,
         xMin: repisa.position.x - (REPISA_X / 2),
         xMax: repisa.position.x + (REPISA_X / 2),
         zMin: repisa.position.z - (REPISA_Z / 2),
         zMax: repisa.position.z + (REPISA_Z / 2),
+    });
+
+    //pufs
+    const PUFS_X = 0.78;
+    const PUFS_Y = 0.51;
+    const PUFS_Z = 0.62;
+    const PUFS_SEPARACION_X = 0.53;
+    const PUFS_SEPARACION_Z = 0.19;
+
+    const pufs = new THREE.Mesh(new THREE.BoxGeometry(PUFS_X, PUFS_Y, PUFS_Z));
+    pufs.position.set((ANCHO / 2) - PUFS_SEPARACION_X - (PUFS_X / 2), PUFS_Y / 2, -(LARGO / 2) + PUFS_SEPARACION_Z + (PUFS_Z / 2));
+    scene.add(pufs);
+    pufs.visible = false;
+
+    cargarModelo('/models/Circular.glb', pufs.position.x, 0, pufs.position.z);
+    muebles.push({
+        nombre: 'Pufs',
+        mesh: pufs,
+        descripcion: ' Asientos bajos y cómodos, ideales para sesiones con niños o asientos extra en terapia familiar.',
+        xMin: pufs.position.x - (PUFS_X / 2),
+        xMax: pufs.position.x + (PUFS_X / 2),
+        zMin: pufs.position.z - (PUFS_Z / 2),
+        zMax: pufs.position.z + (PUFS_Z / 2),
     });
 
     // Todos los muebles también se pueden mirar con la E
@@ -212,7 +235,7 @@ export function crearSala(scene) {
     // Solo interactiva: NO va en muebles (no choca)
     interactivos.push({
         nombre: 'Oficina 2 · PsicoEspacios',
-        descripcion: 'Box de atención en el Hub París-Londres. Mide 5,60 × 2,68 m (unos 15 m²). Cuenta con zona de atención con dos sillones, escritorio de trabajo y repisa.',
+        descripcion: ' Box de atención en el Hub París-Londres. Mide 5,60 × 2,68 m (unos 15 m²). Cuenta con zona de atención con dos sillones, escritorio de trabajo y repisa.',
         mesh: placa,
     });
 
