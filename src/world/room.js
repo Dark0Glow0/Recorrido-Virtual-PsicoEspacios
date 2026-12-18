@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Oficina 2 – Hub París-Londres (medidas interiores, en metros)
 export const ANCHO = 2.68;   // eje X
@@ -8,6 +9,8 @@ const ALTO = 3.20;    // eje Y
 export const muebles = [];
 export const interactivos = [];
 
+const loader = new GLTFLoader();
+
 // Grosor de cada muro
 const GROSOR_IZQUIERDA = 0.40;  // muro exterior
 const GROSOR_DERECHA = 0.20;  // muro de 20
@@ -15,6 +18,21 @@ const GROSOR_FONDO = 0.40;  // muro exterior
 const GROSOR_ADELANTE = 0.30;  // muro interior
 
 export function crearSala(scene) {
+
+    function cargarModelo(ruta, x, y){
+        loader.load(ruta, (gltf) => {
+            const modelo = gltf.scene;
+            modelo.position.set(x, 0, y);
+            modelo.traverse((objeto) => {
+                if(objeto.isMesh) {
+                    objeto.castShadow = true;
+                    objeto.receiveShadow = true;
+                }
+            });
+            scene.add(modelo);
+        });
+    }
+
     const materialPiso = new THREE.MeshStandardMaterial({ color: 0xa0714f });
     const materialPared = new THREE.MeshStandardMaterial({ color: 0xfbf5f2 });
 
@@ -142,16 +160,11 @@ export function crearSala(scene) {
 
     //Alfombra (sin collider: se puede pisar)
     const ALFOMBRA_X = 1.50;
-    const ALFOMBRA_Y = 0.02;
     const ALFOMBRA_Z = 1.90;
     const ALFOMBRA_SEPARACION_X = 0.60; // distancia a la pared izquierda
     const ALFOMBRA_SEPARACION_Z = 0.25; // distancia a la pared del fondo
 
-    const materialAlfombra = new THREE.MeshStandardMaterial({ color: 0xD8A47F });
-
-    const alfombra = new THREE.Mesh(new THREE.BoxGeometry(ALFOMBRA_X, ALFOMBRA_Y, ALFOMBRA_Z), materialAlfombra);
-    alfombra.position.set(-(ANCHO / 2) + ALFOMBRA_SEPARACION_X + (ALFOMBRA_X / 2), ALFOMBRA_Y / 2, -(LARGO / 2) + ALFOMBRA_SEPARACION_Z + (ALFOMBRA_Z / 2));
-    scene.add(alfombra);
+    cargarModelo('/models/Alfombra.glb', -(ANCHO / 2) + ALFOMBRA_SEPARACION_X + (ALFOMBRA_X / 2), -(LARGO / 2) + ALFOMBRA_SEPARACION_Z + (ALFOMBRA_Z / 2));
 
     //Repisa
     const REPISA_X = 1.40;
