@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import './style.css';
 import { Sky } from 'three/addons/objects/Sky.js'
-import { crearSala } from './world/room.js';
+import { crearSala, interactivos } from './world/room.js';
 import { crearControlesEscritorio, moverRig, objetoMirado } from './controls/desktopControls.js';
 
 //Variables globales
@@ -97,6 +97,12 @@ function animate(tiempo) {
   if (cercano !== null) {
     aviso.style.display = 'block';
   }
+
+  for (const obj of interactivos) {
+    if (obj.actualizar) {
+        obj.actualizar(delta);
+    }
+}
 
   renderer.render(scene, camera);
 }

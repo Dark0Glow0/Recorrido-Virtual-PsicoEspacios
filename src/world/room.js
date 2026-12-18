@@ -19,12 +19,12 @@ const GROSOR_ADELANTE = 0.30;  // muro interior
 
 export function crearSala(scene) {
 
-    function cargarModelo(ruta, x, y, z){
+    function cargarModelo(ruta, x, y, z) {
         loader.load(ruta, (gltf) => {
             const modelo = gltf.scene;
             modelo.position.set(x, y, z);
             modelo.traverse((objeto) => {
-                if(objeto.isMesh) {
+                if (objeto.isMesh) {
                     objeto.castShadow = true;
                     objeto.receiveShadow = true;
                 }
@@ -81,6 +81,67 @@ export function crearSala(scene) {
     const vidrio = new THREE.Mesh(new THREE.BoxGeometry(VENTANA_ANCHO, VENTANA_ALTO, VIDRIO_GROSOR), new THREE.MeshStandardMaterial({ color: 0xbfd9e6, transparent: true, opacity: 0.25 }));
     vidrio.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), VENTANA_ALFEIZAR + (VENTANA_ALTO / 2), FONDO_Z);
     scene.add(vidrio);
+
+    //Cortina 
+    const CORTINA_MARGEN = 0.10;
+    const CORTINA_ANCHO = VENTANA_ANCHO + (CORTINA_MARGEN * 2);
+    const CORTINA_ALTO = VENTANA_ALTO + (CORTINA_MARGEN * 2);
+    const CORTINA_GROSOR = 0.03;
+    const CORTINA_SEPARACION = 0.05;
+    const CORTINA_ARRIBA = VENTANA_ALFEIZAR + VENTANA_ALTO + CORTINA_MARGEN;
+
+    const materialCortina = new THREE.MeshStandardMaterial({ color: 0x2A2A2A });
+
+    const cortina = new THREE.Mesh(new THREE.BoxGeometry(CORTINA_ANCHO, CORTINA_ALTO, CORTINA_GROSOR), materialCortina);
+    cortina.position.set(VENTANA_X_INICIO + (VENTANA_ANCHO / 2), CORTINA_ARRIBA - (CORTINA_ALTO / 2), -(LARGO / 2) + CORTINA_SEPARACION + (CORTINA_GROSOR / 2));
+    scene.add(cortina);
+
+    const VELOCIDAD_CORTINA = 0.5;   // cuánta escala avanza por segundo
+    let objetivoCortina = 1;          // 1 = bajada, 0.05 = enrollada
+    let cortinaBajando = true;   // true = el último movimiento fue hacia abajo
+
+    interactivos.push({
+        nombre: 'Cortina',
+        descripcion: 'Sube o Baja la cortina',
+        mesh: cortina,
+        accion: function () {
+            if (cortina.scale.y !== objetivoCortina) {
+                objetivoCortina = cortina.scale.y;
+            }
+            else {
+                // si llegó a un extremo, invertir la dirección
+                if (cortina.scale.y === 1) {
+                    cortinaBajando = false;
+                }
+                if (cortina.scale.y === 0.05) {
+                    cortinaBajando = true;
+                }
+                // moverse según la dirección
+                if (cortinaBajando === true) {
+                    objetivoCortina = 1;
+                } else {
+                    objetivoCortina = 0.05;
+                }
+            }
+        },
+
+        actualizar: function (delta) {
+            if (cortina.scale.y < objetivoCortina) {
+                cortina.scale.y = cortina.scale.y + VELOCIDAD_CORTINA * delta;
+                if (cortina.scale.y > objetivoCortina) {
+                    cortina.scale.y = objetivoCortina;
+                }
+            }
+
+            if (cortina.scale.y > objetivoCortina) {
+                cortina.scale.y = cortina.scale.y - VELOCIDAD_CORTINA * delta;
+                if (cortina.scale.y < objetivoCortina) {
+                    cortina.scale.y = objetivoCortina;
+                }
+            }
+            cortina.position.y = CORTINA_ARRIBA - (CORTINA_ALTO * cortina.scale.y) / 2;
+        }
+    });
 
     //pared de adelante
     const paredAdelante = new THREE.Mesh(new THREE.BoxGeometry(ANCHO + GROSOR_IZQUIERDA + GROSOR_DERECHA, ALTO, GROSOR_ADELANTE), materialPared);
