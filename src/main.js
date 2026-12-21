@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import './style.css';
 import { Sky } from 'three/addons/objects/Sky.js'
 import { crearSala, interactivos } from './world/room.js';
+import { crearCalle } from './world/street.js';
 import { crearControlesEscritorio, moverRig, objetoMirado } from './controls/desktopControls.js';
 
 //Variables globales
@@ -85,6 +86,7 @@ scene.traverse((objeto) => {
     }
   }
 });
+crearCalle(scene);
 
 //Animación: Actualiza la escena y la cámara en cada frame
 let tiempoAnterior = 0;
