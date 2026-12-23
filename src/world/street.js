@@ -66,6 +66,14 @@ const MANZANA_ORIENTE_ALTO_2 = 21;
 const MANZANA_NORTE_FONDO = 30;
 const MANZANA_NORTE_ALTO = 45;
 
+// Limites
+export const LIMITES_CALLE = {
+    xMin: CALLE_X - MANZANA_PONIENTE_FRENTE,
+    xMax: CALLE_X + SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_1,
+    zMin: CALLE_Z - VEREDA_SUR_ANCHO,
+    zMax: CALLE_Z + SERRANO_LARGO + SERRANO_CALLE_LARGO,
+};
+
 export const obstaculos = [];
 
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){

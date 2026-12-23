@@ -1,6 +1,6 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { LARGO, ANCHO, muebles, interactivos } from '../world/room.js';
-import { obstaculos } from '../world/street.js';
+import { obstaculos, LIMITES_CALLE } from '../world/street.js';
 import * as THREE from 'three';
 
 export function crearControlesEscritorio(camera, domElement) {
@@ -149,5 +149,12 @@ export function moverRig(rig, camera, keys, delta) {
         if (rig.position.x < X_MIN) { rig.position.x = X_MIN; }
         if (rig.position.z > Z_MAX) { rig.position.z = Z_MAX; }
         if (rig.position.z < Z_MIN) { rig.position.z = Z_MIN; }
+    }
+    // Límites de la calle: solo si el jugador está en la calle
+    if (rig.position.x >= 50) {
+        if (rig.position.x < LIMITES_CALLE.xMin + RADIO_PERSONA) { rig.position.x = LIMITES_CALLE.xMin + RADIO_PERSONA; }
+        if (rig.position.x > LIMITES_CALLE.xMax - RADIO_PERSONA) { rig.position.x = LIMITES_CALLE.xMax - RADIO_PERSONA; }
+        if (rig.position.z < LIMITES_CALLE.zMin + RADIO_PERSONA) { rig.position.z = LIMITES_CALLE.zMin + RADIO_PERSONA; }
+        if (rig.position.z > LIMITES_CALLE.zMax - RADIO_PERSONA) { rig.position.z = LIMITES_CALLE.zMax - RADIO_PERSONA; }
     }
 }
