@@ -9,6 +9,19 @@ const CALZADA_ROTACION = - Math.PI / 2;
 
 const ALAMEDA_LARGO = 50;
 
+//Variables Metro
+const METRO_LARGO = 10;
+const METRO_ANCHO = 4.30;
+const METRO_ENTRADA_ALTO = 2.70;
+const METRO_ALTO = 3.40;
+const METRO_GROSOR = 0.15;
+const METRO_SEPARACION = 1;
+
+const METRO_TECHO_ALTO = METRO_ALTO - METRO_ENTRADA_ALTO;
+
+const METRO_DIST_SERRANO = 5;
+
+
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
     plano.rotation.x = rotX;
@@ -24,6 +37,22 @@ function crearCaja(group, medidaX, medidaY, medidaZ, color, posX, posY, posZ){
     return vereda;
 }
 
+function crearSalidaMetro(padre){
+    const metro = new THREE.Group();
+
+    //Pared norte
+    crearCaja(metro, METRO_LARGO, METRO_ENTRADA_ALTO, METRO_GROSOR, 0x35605A, 0, METRO_ENTRADA_ALTO / 2, -(METRO_ANCHO / 2 - METRO_GROSOR / 2));
+    //Pared sur
+    crearCaja(metro, METRO_LARGO, METRO_ENTRADA_ALTO, METRO_GROSOR, 0x35605A, 0, METRO_ENTRADA_ALTO / 2, METRO_ANCHO / 2 - METRO_GROSOR / 2);
+    //Pared fondo
+    crearCaja(metro, METRO_GROSOR, METRO_ENTRADA_ALTO, METRO_ANCHO, 0x35605A, -(METRO_LARGO /2 - METRO_GROSOR / 2), METRO_ENTRADA_ALTO / 2, 0);
+    //Techo
+    crearCaja(metro, METRO_LARGO, METRO_TECHO_ALTO, METRO_ANCHO, 0x35605A, 0, METRO_ENTRADA_ALTO + METRO_TECHO_ALTO / 2, 0);
+
+    metro.position.set(-(METRO_DIST_SERRANO + METRO_LARGO / 2), 0, -(VEREDA_ANCHO - METRO_SEPARACION - METRO_ANCHO / 2));
+    padre.add(metro);
+}
+
 
 export function crearCalle(scene){
     const calle = new THREE.Group();
@@ -32,6 +61,8 @@ export function crearCalle(scene){
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, PARQUE_ANCHO, 0x5A7D3A, 0, -VEREDA_ALTO / 2, -(VEREDA_ANCHO + CALZADA_ANCHO + PARQUE_ANCHO / 2));
     crearPlano(calle, ALAMEDA_LARGO, CALZADA_ANCHO, 0x3A3A3A, CALZADA_ROTACION, 0, -VEREDA_ALTO, -(VEREDA_ANCHO + CALZADA_ANCHO + PARQUE_ANCHO + (CALZADA_ANCHO / 2)));
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, VEREDA_ANCHO, 0xB5B0A8, 0, -VEREDA_ALTO / 2, -(VEREDA_ANCHO + CALZADA_ANCHO + PARQUE_ANCHO + CALZADA_ANCHO + (VEREDA_ANCHO / 2)));
+
+    crearSalidaMetro(calle);
 
     calle.position.set(100, 0, 50);
     scene.add(calle);
