@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { call } from 'three/tsl';
 
-//variables calle alameda
+// Variables calle alameda
 const VEREDA_ALTO = 0.3;
 const PARQUE_ANCHO = 8.5;
 const VEREDA_SUR_ANCHO = 15.9;
@@ -12,7 +12,7 @@ const CALZADA_ROTACION = - Math.PI / 2;
 
 const ALAMEDA_LARGO = 50;
 
-//Variables Metro
+// Variables Metro
 const METRO_LARGO = 10;
 const METRO_ANCHO = 4.30;
 const METRO_ENTRADA_ALTO = 2.70;
@@ -26,10 +26,21 @@ const ESCALERA_MARGEN = 0.05;
 const ESCALERA_LARGO = METRO_LARGO - METRO_GROSOR - ESCALERA_MARGEN;
 const METRO_DIST_SERRANO = 5;
 
-//Variables calle serrano
-const SERRANO_ANCHO = 14;
+// Variables calle paris
+const PARIS_LARGO = 47.7;
+const PARIS_VEREDA_ANCHO = 1.26;
+const PARIS_CALZADA_ANCHO = 5;
+const PARIS_ANCHO = PARIS_VEREDA_ANCHO * 2 + PARIS_CALZADA_ANCHO;
+
+// Variables calle serrano
+const SERRANO_ANCHO = 12.5;
 const SERRANO_LARGO = 91.2;
 
+const SERRANO_CALLE_LARGO = 18;
+const SERRANO_VEREDA_PONIENTE = 2.2;
+const SERRANO_VEREDA_ORIENTE = 4.56;
+const SERRANO_CALZADA_ANCHO = SERRANO_ANCHO - SERRANO_VEREDA_PONIENTE - SERRANO_VEREDA_ORIENTE;
+const SERRANO_VEREDA_ORIENTE_LARGO = SERRANO_CALLE_LARGO - PARIS_ANCHO;
 
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
@@ -79,6 +90,12 @@ export function crearCalle(scene){
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, VEREDA_NORTE_ANCHO, 0xB5B0A8, 0, -VEREDA_ALTO / 2, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO + CALZADA_NORTE_ANCHO + VEREDA_NORTE_ANCHO / 2));
     // Paseo serrano
     crearCaja(calle, SERRANO_ANCHO, VEREDA_ALTO, SERRANO_LARGO, 0xB5B0A8, SERRANO_ANCHO / 2, -(VEREDA_ALTO / 2) , SERRANO_LARGO / 2);
+    // Serrano - vereda poniente
+    crearCaja(calle, SERRANO_VEREDA_PONIENTE, VEREDA_ALTO, SERRANO_CALLE_LARGO, 0xB5B0A8, SERRANO_VEREDA_PONIENTE / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + SERRANO_CALLE_LARGO / 2);
+    // Serrano - calzada
+    crearPlano(calle, SERRANO_CALZADA_ANCHO, SERRANO_CALLE_LARGO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO / 2, -VEREDA_ALTO, SERRANO_LARGO + SERRANO_CALLE_LARGO / 2);
+    // Serrano - vereda oriente
+    crearCaja(calle, SERRANO_VEREDA_ORIENTE, VEREDA_ALTO, SERRANO_VEREDA_ORIENTE_LARGO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_ANCHO + SERRANO_VEREDA_ORIENTE_LARGO / 2);
 
     crearSalidaMetro(calle);
 
