@@ -10,6 +10,7 @@ const CALZADA_SUR_ANCHO = 16.4;
 const PARQUE_ANCHO = 8.5;
 const CALZADA_NORTE_ANCHO = 15.4;
 const VEREDA_NORTE_ANCHO = 13.8;
+const ALAMEDA_ANCHO_TOTAL = VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO + CALZADA_NORTE_ANCHO + VEREDA_NORTE_ANCHO;
 
 // Salida del metro 
 const METRO_LARGO = 10;
@@ -56,6 +57,10 @@ const MANZANA_ORIENTE_FRENTE_1 = 112.7;
 const MANZANA_ORIENTE_FRENTE_2 = 88.3;             
 const MANZANA_ORIENTE_ALTO_1 = 27;   
 const MANZANA_ORIENTE_ALTO_2 = 21;   
+
+// Manzana norte (torres del otro lado de la Alameda, se ven de lejos)
+const MANZANA_NORTE_FONDO = 30;
+const MANZANA_NORTE_ALTO = 45;
 
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
@@ -124,6 +129,8 @@ export function crearCalle(scene){
     crearCaja(calle, MANZANA_ORIENTE_FRENTE_1, MANZANA_ORIENTE_ALTO_1, MANZANA_ORIENTE_FONDO, 0x4F81BD, SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_1 / 2, MANZANA_ORIENTE_ALTO_1 / 2, MANZANA_ORIENTE_FONDO / 2);
     // Manzana oriente - caja 2 (mitad sur, junto a París)
     crearCaja(calle, MANZANA_ORIENTE_FRENTE_2, MANZANA_ORIENTE_ALTO_2, MANZANA_ORIENTE_FONDO, 0xF79646, SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_2 / 2, MANZANA_ORIENTE_ALTO_2 / 2, MANZANA_ORIENTE_FONDO + MANZANA_ORIENTE_FONDO / 2);
+    // Manzana Norte alameda
+    crearCaja(calle, ALAMEDA_LARGO, MANZANA_NORTE_ALTO, MANZANA_NORTE_FONDO, 0xE8C547, 0, MANZANA_NORTE_ALTO / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
 
     crearSalidaMetro(calle);
 
