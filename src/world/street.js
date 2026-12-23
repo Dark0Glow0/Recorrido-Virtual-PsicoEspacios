@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { call } from 'three/tsl';
 
 //variables calle alameda
 const VEREDA_ALTO = 0.3;
@@ -25,6 +26,10 @@ const ESCALERA_MARGEN = 0.05;
 const ESCALERA_LARGO = METRO_LARGO - METRO_GROSOR - ESCALERA_MARGEN;
 const METRO_DIST_SERRANO = 5;
 
+//Variables calle serrano
+const SERRANO_ANCHO = 14;
+const SERRANO_LARGO = 91.2;
+
 
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
@@ -44,15 +49,15 @@ function crearCaja(group, medidaX, medidaY, medidaZ, color, posX, posY, posZ){
 function crearSalidaMetro(padre){
     const metro = new THREE.Group();
 
-    //Pared norte
+    // Pared norte
     crearCaja(metro, METRO_LARGO, METRO_ENTRADA_ALTO, METRO_GROSOR, 0x35605A, 0, METRO_ENTRADA_ALTO / 2, -(METRO_ANCHO / 2 - METRO_GROSOR / 2));
-    //Pared sur
+    // Pared sur
     crearCaja(metro, METRO_LARGO, METRO_ENTRADA_ALTO, METRO_GROSOR, 0x35605A, 0, METRO_ENTRADA_ALTO / 2, METRO_ANCHO / 2 - METRO_GROSOR / 2);
-    //Pared fondo
+    // Pared fondo
     crearCaja(metro, METRO_GROSOR, METRO_ENTRADA_ALTO, METRO_ANCHO, 0x35605A, -(METRO_LARGO /2 - METRO_GROSOR / 2), METRO_ENTRADA_ALTO / 2, 0);
-    //Techo
+    // Techo
     crearCaja(metro, METRO_LARGO, METRO_TECHO_ALTO, METRO_ANCHO, 0x35605A, 0, METRO_ENTRADA_ALTO + METRO_TECHO_ALTO / 2, 0);
-    //Entrada
+    // Entrada
     crearPlano(metro, ESCALERA_LARGO, METRO_ANCHO - METRO_GROSOR * 2, 0x000000, CALZADA_ROTACION, (METRO_LARGO / 2) - ESCALERA_MARGEN - (ESCALERA_LARGO / 2), 0.01, 0);
 
     metro.position.set(-(METRO_DIST_SERRANO + METRO_LARGO / 2), 0, -(VEREDA_SUR_ANCHO - METRO_SEPARACION - METRO_ANCHO / 2));
@@ -72,6 +77,8 @@ export function crearCalle(scene){
     crearPlano(calle, ALAMEDA_LARGO, CALZADA_NORTE_ANCHO, 0x3A3A3A, CALZADA_ROTACION, 0, -VEREDA_ALTO, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO + CALZADA_NORTE_ANCHO / 2));
     // Vereda norte
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, VEREDA_NORTE_ANCHO, 0xB5B0A8, 0, -VEREDA_ALTO / 2, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO + CALZADA_NORTE_ANCHO + VEREDA_NORTE_ANCHO / 2));
+    // Paseo serrano
+    crearCaja(calle, SERRANO_ANCHO, VEREDA_ALTO, SERRANO_LARGO, 0xB5B0A8, SERRANO_ANCHO / 2, -(VEREDA_ALTO / 2) , SERRANO_LARGO / 2);
 
     crearSalidaMetro(calle);
 
