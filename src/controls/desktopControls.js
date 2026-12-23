@@ -1,5 +1,6 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { LARGO, ANCHO, muebles, interactivos } from '../world/room.js';
+import { obstaculos } from '../world/street.js';
 import * as THREE from 'three';
 
 export function crearControlesEscritorio(camera, domElement) {
@@ -53,6 +54,16 @@ function chocaConObstaculo(x, z) {
             x < m.xMax + RADIO_PERSONA &&
             z > m.zMin - RADIO_PERSONA &&
             z < m.zMax + RADIO_PERSONA
+        ) {
+            return true;
+        }
+    }
+    for (const e of obstaculos) {
+        if (
+            x > e.xMin - RADIO_PERSONA &&
+            x < e.xMax + RADIO_PERSONA &&
+            z > e.zMin - RADIO_PERSONA &&
+            z < e.zMax + RADIO_PERSONA
         ) {
             return true;
         }
@@ -132,9 +143,11 @@ export function moverRig(rig, camera, keys, delta) {
         rig.position.z = siguiente.z;
     }
 
-    // Paredes al final: pase lo que pase, nunca se sale de la sala
-    if (rig.position.x > X_MAX) { rig.position.x = X_MAX; }
-    if (rig.position.x < X_MIN) { rig.position.x = X_MIN; }
-    if (rig.position.z > Z_MAX) { rig.position.z = Z_MAX; }
-    if (rig.position.z < Z_MIN) { rig.position.z = Z_MIN; }
+    // Paredes de la oficina: solo si el jugador está en la oficina
+    if (rig.position.x < 50) {
+        if (rig.position.x > X_MAX) { rig.position.x = X_MAX; }
+        if (rig.position.x < X_MIN) { rig.position.x = X_MIN; }
+        if (rig.position.z > Z_MAX) { rig.position.z = Z_MAX; }
+        if (rig.position.z < Z_MIN) { rig.position.z = Z_MIN; }
+    }
 }

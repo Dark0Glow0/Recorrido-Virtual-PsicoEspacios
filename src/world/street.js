@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 
+// Posición de la calle en el mundo
+const CALLE_X = 100;
+const CALLE_Z = 50;
+
 // Alameda 
 const VEREDA_ALTO = 0.3;
 const CALZADA_ROTACION = -Math.PI / 2;
@@ -62,6 +66,8 @@ const MANZANA_ORIENTE_ALTO_2 = 21;
 const MANZANA_NORTE_FONDO = 30;
 const MANZANA_NORTE_ALTO = 45;
 
+export const obstaculos = [];
+
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
     plano.rotation.x = rotX;
@@ -75,6 +81,15 @@ function crearCaja(group, medidaX, medidaY, medidaZ, color, posX, posY, posZ){
     vereda.position.set(posX, posY, posZ);
     group.add(vereda);
     return vereda;
+}
+
+function agregarObstaculo(cx, cz, medidaX, medidaZ) {
+    obstaculos.push({
+        xMin: CALLE_X + cx - medidaX / 2,
+        xMax: CALLE_X + cx + medidaX / 2,
+        zMin: CALLE_Z + cz - medidaZ / 2,
+        zMax: CALLE_Z + cz + medidaZ / 2
+    });
 }
 
 function crearSalidaMetro(padre){
@@ -92,6 +107,7 @@ function crearSalidaMetro(padre){
     crearPlano(metro, ESCALERA_LARGO, METRO_ANCHO - METRO_GROSOR * 2, 0x000000, CALZADA_ROTACION, (METRO_LARGO / 2) - ESCALERA_MARGEN - (ESCALERA_LARGO / 2), 0.01, 0);
 
     metro.position.set(-(METRO_DIST_SERRANO + METRO_LARGO / 2), 0, -(VEREDA_SUR_ANCHO - METRO_SEPARACION - METRO_ANCHO / 2));
+    agregarObstaculo(metro.position.x, metro.position.z, METRO_LARGO, METRO_ANCHO);
     padre.add(metro);
 }
 
@@ -125,15 +141,19 @@ export function crearCalle(scene){
 
     // Manzana poniente (Minvu)
     crearCaja(calle, MANZANA_PONIENTE_FRENTE, MANZANA_PONIENTE_ALTO, MANZANA_PONIENTE_FONDO, 0xC0504D, -MANZANA_PONIENTE_FRENTE / 2, MANZANA_PONIENTE_ALTO / 2, MANZANA_PONIENTE_FONDO / 2);
+    agregarObstaculo(-MANZANA_PONIENTE_FRENTE / 2, MANZANA_PONIENTE_FONDO / 2, MANZANA_PONIENTE_FRENTE, MANZANA_PONIENTE_FONDO);
     // Manzana oriente - caja 1 (mitad norte, Alameda)
     crearCaja(calle, MANZANA_ORIENTE_FRENTE_1, MANZANA_ORIENTE_ALTO_1, MANZANA_ORIENTE_FONDO, 0x4F81BD, SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_1 / 2, MANZANA_ORIENTE_ALTO_1 / 2, MANZANA_ORIENTE_FONDO / 2);
+    agregarObstaculo(SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_1 / 2, MANZANA_ORIENTE_FONDO / 2, MANZANA_ORIENTE_FRENTE_1, MANZANA_ORIENTE_FONDO);
     // Manzana oriente - caja 2 (mitad sur, junto a París)
     crearCaja(calle, MANZANA_ORIENTE_FRENTE_2, MANZANA_ORIENTE_ALTO_2, MANZANA_ORIENTE_FONDO, 0xF79646, SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_2 / 2, MANZANA_ORIENTE_ALTO_2 / 2, MANZANA_ORIENTE_FONDO + MANZANA_ORIENTE_FONDO / 2);
+    agregarObstaculo(SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_2 / 2, MANZANA_ORIENTE_FONDO + MANZANA_ORIENTE_FONDO / 2, MANZANA_ORIENTE_FRENTE_2, MANZANA_ORIENTE_FONDO);
     // Manzana Norte alameda
     crearCaja(calle, ALAMEDA_LARGO, MANZANA_NORTE_ALTO, MANZANA_NORTE_FONDO, 0xE8C547, 0, MANZANA_NORTE_ALTO / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
+    agregarObstaculo(0,  -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2), ALAMEDA_LARGO, MANZANA_NORTE_FONDO);
 
     crearSalidaMetro(calle);
 
-    calle.position.set(100, 0, 50);
+    calle.position.set(CALLE_X, 0, CALLE_Z);
     scene.add(calle);
 }
