@@ -4,7 +4,7 @@ import * as THREE from 'three';
 const VEREDA_ALTO = 0.3;
 const CALZADA_ROTACION = -Math.PI / 2;
 
-const ALAMEDA_LARGO = 50;
+const ALAMEDA_LARGO = 270;
 const VEREDA_SUR_ANCHO = 15.9;
 const CALZADA_SUR_ANCHO = 16.4;
 const PARQUE_ANCHO = 8.5;
@@ -45,6 +45,18 @@ const PARIS_LARGO_TOTAL = PARIS_LARGO + SERRANO_VEREDA_ORIENTE;
 const PARIS_VEREDA_NORTE_LARGO = PARIS_LARGO_TOTAL + SERRANO_CALZADA_ANCHO;
 const SERRANO_CALZADA_LARGO = SERRANO_CALLE_LARGO - PARIS_VEREDA_ANCHO;
 
+// Edificios (manzanas)
+const MANZANA_PONIENTE_FRENTE = 26.1;   
+const MANZANA_PONIENTE_FONDO = 71.7;    
+const MANZANA_PONIENTE_ALTO = 30;   
+
+// Manzana oriente (Serrano → Londres, en escalera por la diagonal)
+const MANZANA_ORIENTE_FONDO = SERRANO_LARGO / 2;   
+const MANZANA_ORIENTE_FRENTE_1 = 112.7;            
+const MANZANA_ORIENTE_FRENTE_2 = 88.3;             
+const MANZANA_ORIENTE_ALTO_1 = 27;   
+const MANZANA_ORIENTE_ALTO_2 = 21;   
+
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
     plano.rotation.x = rotX;
@@ -81,15 +93,15 @@ function crearSalidaMetro(padre){
 
 export function crearCalle(scene){
     const calle = new THREE.Group();
-    // Vereda sur
+    // Alameda - Vereda sur
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, VEREDA_SUR_ANCHO, 0xB5B0A8, 0, -VEREDA_ALTO / 2, -VEREDA_SUR_ANCHO / 2);
-    // Calzada sur
+    // Alameda - Calzada sur
     crearPlano(calle, ALAMEDA_LARGO, CALZADA_SUR_ANCHO, 0x3A3A3A, CALZADA_ROTACION, 0, -VEREDA_ALTO, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO / 2));
-    // Parque (bandejón)
+    // Alameda - Parque (bandejón)
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, PARQUE_ANCHO, 0x5A7D3A, 0, -VEREDA_ALTO / 2, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO / 2));
-    // Calzada norte
+    // Alameda - Calzada norte
     crearPlano(calle, ALAMEDA_LARGO, CALZADA_NORTE_ANCHO, 0x3A3A3A, CALZADA_ROTACION, 0, -VEREDA_ALTO, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO + CALZADA_NORTE_ANCHO / 2));
-    // Vereda norte
+    // Alameda - Vereda norte
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, VEREDA_NORTE_ANCHO, 0xB5B0A8, 0, -VEREDA_ALTO / 2, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO + CALZADA_NORTE_ANCHO + VEREDA_NORTE_ANCHO / 2));
     // Paseo serrano
     crearCaja(calle, SERRANO_ANCHO, VEREDA_ALTO, SERRANO_LARGO, 0xB5B0A8, SERRANO_ANCHO / 2, -(VEREDA_ALTO / 2) , SERRANO_LARGO / 2);
@@ -105,6 +117,13 @@ export function crearCalle(scene){
     crearPlano(calle, PARIS_LARGO_TOTAL, PARIS_CALZADA_ANCHO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -VEREDA_ALTO, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2);
     // Paris - vereda sur
     crearCaja(calle, PARIS_LARGO_TOTAL, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO + PARIS_VEREDA_ANCHO / 2);
+
+    // Manzana poniente (Minvu)
+    crearCaja(calle, MANZANA_PONIENTE_FRENTE, MANZANA_PONIENTE_ALTO, MANZANA_PONIENTE_FONDO, 0xC0504D, -MANZANA_PONIENTE_FRENTE / 2, MANZANA_PONIENTE_ALTO / 2, MANZANA_PONIENTE_FONDO / 2);
+    // Manzana oriente - caja 1 (mitad norte, Alameda)
+    crearCaja(calle, MANZANA_ORIENTE_FRENTE_1, MANZANA_ORIENTE_ALTO_1, MANZANA_ORIENTE_FONDO, 0x4F81BD, SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_1 / 2, MANZANA_ORIENTE_ALTO_1 / 2, MANZANA_ORIENTE_FONDO / 2);
+    // Manzana oriente - caja 2 (mitad sur, junto a París)
+    crearCaja(calle, MANZANA_ORIENTE_FRENTE_2, MANZANA_ORIENTE_ALTO_2, MANZANA_ORIENTE_FONDO, 0xF79646, SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_2 / 2, MANZANA_ORIENTE_ALTO_2 / 2, MANZANA_ORIENTE_FONDO + MANZANA_ORIENTE_FONDO / 2);
 
     crearSalidaMetro(calle);
 
