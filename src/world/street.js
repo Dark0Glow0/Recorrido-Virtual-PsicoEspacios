@@ -1,46 +1,47 @@
 import * as THREE from 'three';
-import { call } from 'three/tsl';
 
-// Variables calle alameda
+// Alameda 
 const VEREDA_ALTO = 0.3;
-const PARQUE_ANCHO = 8.5;
-const VEREDA_SUR_ANCHO = 15.9;
-const CALZADA_SUR_ANCHO = 16.4;
-const CALZADA_NORTE_ANCHO = 15.4;
-const VEREDA_NORTE_ANCHO = 13.8;
-const CALZADA_ROTACION = - Math.PI / 2;
+const CALZADA_ROTACION = -Math.PI / 2;
 
 const ALAMEDA_LARGO = 50;
+const VEREDA_SUR_ANCHO = 15.9;
+const CALZADA_SUR_ANCHO = 16.4;
+const PARQUE_ANCHO = 8.5;
+const CALZADA_NORTE_ANCHO = 15.4;
+const VEREDA_NORTE_ANCHO = 13.8;
 
-// Variables Metro
+// Salida del metro 
 const METRO_LARGO = 10;
 const METRO_ANCHO = 4.30;
 const METRO_ENTRADA_ALTO = 2.70;
 const METRO_ALTO = 3.40;
 const METRO_GROSOR = 0.15;
 const METRO_SEPARACION = 1;
-
+const METRO_DIST_SERRANO = 5;
 const METRO_TECHO_ALTO = METRO_ALTO - METRO_ENTRADA_ALTO;
 
-const ESCALERA_MARGEN = 0.05;  
+const ESCALERA_MARGEN = 0.05;
 const ESCALERA_LARGO = METRO_LARGO - METRO_GROSOR - ESCALERA_MARGEN;
-const METRO_DIST_SERRANO = 5;
 
-// Variables calle paris
-const PARIS_LARGO = 47.7;
+// Serrano 
+const SERRANO_ANCHO = 12.5;
+const SERRANO_LARGO = 91.2;          // paseo peatonal
+
+const SERRANO_CALLE_LARGO = 18;      // tramo con calzada
+const SERRANO_VEREDA_PONIENTE = 2.2;
+const SERRANO_VEREDA_ORIENTE = 4.56;
+const SERRANO_CALZADA_ANCHO = SERRANO_ANCHO - SERRANO_VEREDA_PONIENTE - SERRANO_VEREDA_ORIENTE;
+
+// París 
+const PARIS_LARGO = 47.7;            // desde la fachada oriente de Serrano hasta el Hub
 const PARIS_VEREDA_ANCHO = 1.26;
 const PARIS_CALZADA_ANCHO = 5;
 const PARIS_ANCHO = PARIS_VEREDA_ANCHO * 2 + PARIS_CALZADA_ANCHO;
 
-// Variables calle serrano
-const SERRANO_ANCHO = 12.5;
-const SERRANO_LARGO = 91.2;
-
-const SERRANO_CALLE_LARGO = 18;
-const SERRANO_VEREDA_PONIENTE = 2.2;
-const SERRANO_VEREDA_ORIENTE = 4.56;
-const SERRANO_CALZADA_ANCHO = SERRANO_ANCHO - SERRANO_VEREDA_PONIENTE - SERRANO_VEREDA_ORIENTE;
+// Esquina Serrano con París (calculadas con ambas calles)
 const SERRANO_VEREDA_ORIENTE_LARGO = SERRANO_CALLE_LARGO - PARIS_ANCHO;
+const PARIS_LARGO_TOTAL = PARIS_LARGO + SERRANO_VEREDA_ORIENTE;
 
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
@@ -96,6 +97,12 @@ export function crearCalle(scene){
     crearPlano(calle, SERRANO_CALZADA_ANCHO, SERRANO_CALLE_LARGO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO / 2, -VEREDA_ALTO, SERRANO_LARGO + SERRANO_CALLE_LARGO / 2);
     // Serrano - vereda oriente
     crearCaja(calle, SERRANO_VEREDA_ORIENTE, VEREDA_ALTO, SERRANO_VEREDA_ORIENTE_LARGO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_ANCHO + SERRANO_VEREDA_ORIENTE_LARGO / 2);
+    // Paris - vereda norte
+    crearCaja(calle, PARIS_LARGO_TOTAL, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO / 2);
+    // Paris - calzada
+    crearPlano(calle, PARIS_LARGO_TOTAL, PARIS_CALZADA_ANCHO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -VEREDA_ALTO, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2);
+    // Paris - vereda sur
+    crearCaja(calle, PARIS_LARGO_TOTAL, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO + PARIS_VEREDA_ANCHO / 2);
 
     crearSalidaMetro(calle);
 
