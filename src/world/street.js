@@ -75,6 +75,7 @@ export const LIMITES_CALLE = {
 };
 
 export const obstaculos = [];
+export const pisos = [];
 
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
@@ -97,6 +98,16 @@ function agregarObstaculo(cx, cz, medidaX, medidaZ) {
         xMax: CALLE_X + cx + medidaX / 2,
         zMin: CALLE_Z + cz - medidaZ / 2,
         zMax: CALLE_Z + cz + medidaZ / 2
+    });
+}
+
+function agregarPiso(cx, cz, medidaX, medidaZ, altura){
+    pisos.push({
+        xMin: CALLE_X + cx - medidaX / 2,
+        xMax: CALLE_X + cx + medidaX / 2,
+        zMin: CALLE_Z + cz - medidaZ / 2,
+        zMax: CALLE_Z + cz + medidaZ / 2,
+        altura: altura
     });
 }
 
@@ -138,12 +149,14 @@ export function crearCalle(scene){
     crearCaja(calle, SERRANO_VEREDA_PONIENTE, VEREDA_ALTO, SERRANO_CALLE_LARGO, 0xB5B0A8, SERRANO_VEREDA_PONIENTE / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + SERRANO_CALLE_LARGO / 2);
     // Serrano - calzada
     crearPlano(calle, SERRANO_CALZADA_ANCHO, SERRANO_CALZADA_LARGO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO / 2, -VEREDA_ALTO, SERRANO_LARGO + PARIS_VEREDA_ANCHO + SERRANO_CALZADA_LARGO / 2);
+    agregarPiso(SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO / 2, SERRANO_LARGO + PARIS_VEREDA_ANCHO + SERRANO_CALZADA_LARGO / 2, SERRANO_CALZADA_ANCHO, SERRANO_CALZADA_LARGO, -VEREDA_ALTO);
     // Serrano - vereda oriente
     crearCaja(calle, SERRANO_VEREDA_ORIENTE, VEREDA_ALTO, SERRANO_VEREDA_ORIENTE_LARGO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_ANCHO + SERRANO_VEREDA_ORIENTE_LARGO / 2);
     // Paris - vereda norte
     crearCaja(calle, PARIS_VEREDA_NORTE_LARGO, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_VEREDA_PONIENTE + PARIS_VEREDA_NORTE_LARGO / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO / 2);
     // Paris - calzada
     crearPlano(calle, PARIS_LARGO_TOTAL, PARIS_CALZADA_ANCHO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -VEREDA_ALTO, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2);
+    agregarPiso(SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2, PARIS_LARGO_TOTAL, PARIS_CALZADA_ANCHO, -VEREDA_ALTO);
     // Paris - vereda sur
     crearCaja(calle, PARIS_LARGO_TOTAL, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO + PARIS_VEREDA_ANCHO / 2);
 
