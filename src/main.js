@@ -111,6 +111,17 @@ function animate(tiempo) {
 
   if (panelAbierto === false) {
     moverRig(rig, camera, keys, delta);
+
+    // Luz según la zona: cálida en la oficina, blanca en la calle
+    if (rig.position.x < 50){
+      hemiLight.color.set(0xffe0c8);
+      dirLight.color.set(0xffd2a1);
+    }
+    else if (rig.position.x >= 50){
+      hemiLight.color.set(0xffffff);
+      dirLight.color.set(0xe0e0e0);
+    }
+
     cercano = objetoMirado(camera);
 
     if (cercano === null) {
