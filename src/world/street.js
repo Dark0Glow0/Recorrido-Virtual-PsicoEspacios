@@ -44,6 +44,9 @@ const PARIS_VEREDA_ANCHO = 1.26;
 const PARIS_CALZADA_ANCHO = 5;
 const PARIS_ANCHO = PARIS_VEREDA_ANCHO * 2 + PARIS_CALZADA_ANCHO;
 
+// Hnos Clark
+const HNOS_CLARK_ANCHO = 3.21;
+
 // Esquina Serrano con París (calculadas con ambas calles)
 const SERRANO_VEREDA_ORIENTE_LARGO = SERRANO_CALLE_LARGO - PARIS_ANCHO;
 const PARIS_LARGO_TOTAL = PARIS_LARGO + SERRANO_VEREDA_ORIENTE;
@@ -65,6 +68,11 @@ const MANZANA_ORIENTE_ALTO_2 = 21;
 // Manzana norte (torres del otro lado de la Alameda, se ven de lejos)
 const MANZANA_NORTE_FONDO = 30;
 const MANZANA_NORTE_ALTO = 45;
+
+// Manzana sur (Serviu): Hnos. Clark, Arturo Prat, Alonso de Ovalle y Serrano
+const MANZANA_SUR_FRENTE = 60.72;
+const MANZANA_SUR_FONDO = 145.08;
+const MANZANA_SUR_ALTO = 24;
 
 // Limites
 export const LIMITES_CALLE = {
@@ -172,6 +180,9 @@ export function crearCalle(scene){
     // Manzana Norte alameda
     crearCaja(calle, ALAMEDA_LARGO, MANZANA_NORTE_ALTO, MANZANA_NORTE_FONDO, 0xE8C547, 0, MANZANA_NORTE_ALTO / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
     agregarObstaculo(0,  -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2), ALAMEDA_LARGO, MANZANA_NORTE_FONDO);
+    // Manzana Hnos Clack sur
+    crearCaja(calle, MANZANA_SUR_FRENTE, MANZANA_SUR_ALTO, MANZANA_SUR_FONDO, 0x4BC6B9, -(MANZANA_SUR_FRENTE / 2), MANZANA_SUR_ALTO / 2, MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO + MANZANA_SUR_FONDO / 2);
+    agregarObstaculo(-(MANZANA_SUR_FRENTE / 2),  MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO + MANZANA_SUR_FONDO / 2, MANZANA_SUR_FRENTE, MANZANA_SUR_FONDO);
 
     crearSalidaMetro(calle);
 
