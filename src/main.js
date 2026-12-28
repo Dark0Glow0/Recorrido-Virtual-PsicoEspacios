@@ -48,7 +48,8 @@ const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerH
 
 //Rig: Permite controlar la cámara con el mouse
 const rig = new THREE.Group();
-rig.position.set(0.80, 0, 2.40);
+rig.position.set(96, 0, 37.25);
+rig.rotation.y = -Math.PI / 2;
 scene.add(rig);
 
 rig.add(camera);

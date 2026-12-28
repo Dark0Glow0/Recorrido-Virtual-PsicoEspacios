@@ -53,7 +53,7 @@ const SERRANO_CALZADA_LARGO = SERRANO_CALLE_LARGO - PARIS_VEREDA_ANCHO;
 // Edificios (manzanas)
 const MANZANA_PONIENTE_FRENTE = 26.1;   
 const MANZANA_PONIENTE_FONDO = 71.7;    
-const MANZANA_PONIENTE_ALTO = 30;   
+const MANZANA_PONIENTE_ALTO = 24;   
 
 // Manzana oriente (Serrano → Londres, en escalera por la diagonal)
 const MANZANA_ORIENTE_FONDO = SERRANO_LARGO / 2;   
