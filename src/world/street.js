@@ -47,8 +47,9 @@ const PARIS_ANCHO = PARIS_VEREDA_ANCHO * 2 + PARIS_CALZADA_ANCHO;
 // Angostura calle serrano
 const SERRANO_CALZADA_ANCHO_SUR = 4.48;
 const SERRANO_VEREDA_ORIENTE_SUR = SERRANO_ANCHO - SERRANO_VEREDA_PONIENTE - SERRANO_CALZADA_ANCHO_SUR;
-const SERRANO_PARIS_A_OVALLE = 111.15; 
+const SERRANO_PARIS_A_OVALLE = 111.15;
 const SERRANO_TRAMO2_LARGO = PARIS_ANCHO + SERRANO_PARIS_A_OVALLE - SERRANO_CALLE_LARGO;
+const SERRANO_EMBUDO_LARGO = 8;
 
 // Hnos Clark
 const HNOS_CLARK_ANCHO = 3.21;
@@ -62,7 +63,7 @@ const ESTADO_ANCHO = 13.85;
 const NORTE_X_PONIENTE = -ALAMEDA_LARGO / 2;
 const AHUMADA_X_ORIENTE = -(METRO_DIST_SERRANO + METRO_LARGO + AHUMADA_DIST_METRO);
 const AHUMADA_X_PONIENTE = AHUMADA_X_ORIENTE - AHUMADA_ANCHO;
-const ESTADO_X_PONIENTE = AHUMADA_X_ORIENTE +  AHUMADA_ESTADO_DIST;
+const ESTADO_X_PONIENTE = AHUMADA_X_ORIENTE + AHUMADA_ESTADO_DIST;
 const ESTADO_X_ORIENTE = ESTADO_X_PONIENTE + ESTADO_ANCHO;
 const NORTE_X_ORIENTE = ALAMEDA_LARGO / 2;
 
@@ -73,16 +74,16 @@ const PARIS_VEREDA_NORTE_LARGO = PARIS_LARGO_TOTAL + SERRANO_CALZADA_ANCHO;
 const SERRANO_CALZADA_LARGO = SERRANO_CALLE_LARGO - PARIS_VEREDA_ANCHO;
 
 // Edificios (manzanas)
-const MANZANA_PONIENTE_FRENTE = 26.1;   
-const MANZANA_PONIENTE_FONDO = 71.7;    
-const MANZANA_PONIENTE_ALTO = 24;   
+const MANZANA_PONIENTE_FRENTE = 26.1;
+const MANZANA_PONIENTE_FONDO = 71.7;
+const MANZANA_PONIENTE_ALTO = 24;
 
 // Manzana oriente (Serrano → Londres, en escalera por la diagonal)
-const MANZANA_ORIENTE_FONDO = SERRANO_LARGO / 2;   
-const MANZANA_ORIENTE_FRENTE_1 = 112.7;            
-const MANZANA_ORIENTE_FRENTE_2 = 88.3;             
-const MANZANA_ORIENTE_ALTO_1 = 27;   
-const MANZANA_ORIENTE_ALTO_2 = 21;   
+const MANZANA_ORIENTE_FONDO = SERRANO_LARGO / 2;
+const MANZANA_ORIENTE_FRENTE_1 = 112.7;
+const MANZANA_ORIENTE_FRENTE_2 = 88.3;
+const MANZANA_ORIENTE_ALTO_1 = 27;
+const MANZANA_ORIENTE_ALTO_2 = 21;
 
 // Manzana norte (torres del otro lado de la Alameda, se ven de lejos)
 const MANZANA_NORTE_FONDO = 30;
@@ -115,16 +116,16 @@ export const LIMITES_CALLE = {
 export const obstaculos = [];
 export const pisos = [];
 
-function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ){
-    const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
+function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ) {
+    const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color }));
     plano.rotation.x = rotX;
     plano.position.set(posX, posY, posZ);
     group.add(plano);
     return plano;
 }
 
-function crearCaja(group, medidaX, medidaY, medidaZ, color, posX, posY, posZ){
-    const vereda = new THREE.Mesh(new THREE.BoxGeometry(medidaX, medidaY, medidaZ), new THREE.MeshStandardMaterial({ color: color}));
+function crearCaja(group, medidaX, medidaY, medidaZ, color, posX, posY, posZ) {
+    const vereda = new THREE.Mesh(new THREE.BoxGeometry(medidaX, medidaY, medidaZ), new THREE.MeshStandardMaterial({ color: color }));
     vereda.position.set(posX, posY, posZ);
     group.add(vereda);
     return vereda;
@@ -139,7 +140,7 @@ function agregarObstaculo(cx, cz, medidaX, medidaZ) {
     });
 }
 
-function agregarPiso(cx, cz, medidaX, medidaZ, altura){
+function agregarPiso(cx, cz, medidaX, medidaZ, altura) {
     pisos.push({
         xMin: CALLE_X + cx - medidaX / 2,
         xMax: CALLE_X + cx + medidaX / 2,
@@ -149,7 +150,7 @@ function agregarPiso(cx, cz, medidaX, medidaZ, altura){
     });
 }
 
-function crearSalidaMetro(padre){
+function crearSalidaMetro(padre) {
     const metro = new THREE.Group();
 
     // Pared norte
@@ -157,7 +158,7 @@ function crearSalidaMetro(padre){
     // Pared sur
     crearCaja(metro, METRO_LARGO, METRO_ENTRADA_ALTO, METRO_GROSOR, 0x35605A, 0, METRO_ENTRADA_ALTO / 2, METRO_ANCHO / 2 - METRO_GROSOR / 2);
     // Pared fondo
-    crearCaja(metro, METRO_GROSOR, METRO_ENTRADA_ALTO, METRO_ANCHO, 0x35605A, -(METRO_LARGO /2 - METRO_GROSOR / 2), METRO_ENTRADA_ALTO / 2, 0);
+    crearCaja(metro, METRO_GROSOR, METRO_ENTRADA_ALTO, METRO_ANCHO, 0x35605A, -(METRO_LARGO / 2 - METRO_GROSOR / 2), METRO_ENTRADA_ALTO / 2, 0);
     // Techo
     crearCaja(metro, METRO_LARGO, METRO_TECHO_ALTO, METRO_ANCHO, 0x35605A, 0, METRO_ENTRADA_ALTO + METRO_TECHO_ALTO / 2, 0);
     // Entrada
@@ -169,7 +170,7 @@ function crearSalidaMetro(padre){
 }
 
 
-export function crearCalle(scene){
+export function crearCalle(scene) {
     const calle = new THREE.Group();
     // Alameda - Vereda sur
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, VEREDA_SUR_ANCHO, 0xB5B0A8, 0, -VEREDA_ALTO / 2, -VEREDA_SUR_ANCHO / 2);
@@ -182,7 +183,7 @@ export function crearCalle(scene){
     // Alameda - Vereda norte
     crearCaja(calle, ALAMEDA_LARGO, VEREDA_ALTO, VEREDA_NORTE_ANCHO, 0xB5B0A8, 0, -VEREDA_ALTO / 2, -(VEREDA_SUR_ANCHO + CALZADA_SUR_ANCHO + PARQUE_ANCHO + CALZADA_NORTE_ANCHO + VEREDA_NORTE_ANCHO / 2));
     // Paseo serrano
-    crearCaja(calle, SERRANO_ANCHO, VEREDA_ALTO, SERRANO_LARGO, 0xB5B0A8, SERRANO_ANCHO / 2, -(VEREDA_ALTO / 2) , SERRANO_LARGO / 2);
+    crearCaja(calle, SERRANO_ANCHO, VEREDA_ALTO, SERRANO_LARGO, 0xB5B0A8, SERRANO_ANCHO / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO / 2);
     // Serrano - vereda poniente
     crearCaja(calle, SERRANO_VEREDA_PONIENTE, VEREDA_ALTO, SERRANO_CALLE_LARGO, 0xB5B0A8, SERRANO_VEREDA_PONIENTE / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + SERRANO_CALLE_LARGO / 2);
     // Serrano - calzada
@@ -193,10 +194,27 @@ export function crearCalle(scene){
     // Serrano tramo 2 - vereda poniente
     crearCaja(calle, SERRANO_VEREDA_PONIENTE, VEREDA_ALTO, SERRANO_TRAMO2_LARGO, 0xB5B0A8, SERRANO_VEREDA_PONIENTE / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2);
     // Serrano tramo 2 - calzada
-    crearPlano(calle, SERRANO_CALZADA_ANCHO_SUR, SERRANO_TRAMO2_LARGO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_VEREDA_PONIENTE +  SERRANO_CALZADA_ANCHO_SUR / 2 , -VEREDA_ALTO, SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2);
-    agregarPiso(SERRANO_VEREDA_PONIENTE +  SERRANO_CALZADA_ANCHO_SUR / 2, SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2, SERRANO_CALZADA_ANCHO_SUR, SERRANO_TRAMO2_LARGO, -VEREDA_ALTO);
+    crearPlano(calle, SERRANO_CALZADA_ANCHO_SUR, SERRANO_TRAMO2_LARGO, 0x3A3A3A, CALZADA_ROTACION, SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO_SUR / 2, -VEREDA_ALTO, SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2);
+    agregarPiso(SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO_SUR / 2, SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2, SERRANO_CALZADA_ANCHO_SUR, SERRANO_TRAMO2_LARGO, -VEREDA_ALTO);
     // Serrano tramo 2 - vereda oriente
     crearCaja(calle, SERRANO_VEREDA_ORIENTE_SUR, VEREDA_ALTO, SERRANO_TRAMO2_LARGO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE_SUR / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2);
+
+    // Embudo de Serrano: triángulo de vereda al final del tramo 1
+    const EMBUDO_X_ANCHA = SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO;
+    const EMBUDO_X_ANGOSTA = SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO_SUR;
+    const EMBUDO_Z_FIN = SERRANO_LARGO + SERRANO_CALLE_LARGO;
+    const EMBUDO_Z_INICIO = EMBUDO_Z_FIN - SERRANO_EMBUDO_LARGO;
+
+    const formaEmbudo = new THREE.Shape();
+    formaEmbudo.moveTo(EMBUDO_X_ANCHA, -EMBUDO_Z_INICIO);     // punto 1
+    formaEmbudo.lineTo(EMBUDO_X_ANCHA, -EMBUDO_Z_FIN);                          // punto 2
+    formaEmbudo.lineTo(EMBUDO_X_ANGOSTA, -EMBUDO_Z_FIN);                          // punto 3
+
+    const embudo = new THREE.Mesh(new THREE.ExtrudeGeometry(formaEmbudo, { depth: VEREDA_ALTO, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: 0xB5B0A8 }));
+    embudo.rotation.x = CALZADA_ROTACION;
+    embudo.position.y = -VEREDA_ALTO;
+    calle.add(embudo);
+
     // Paris - vereda norte
     crearCaja(calle, PARIS_VEREDA_NORTE_LARGO, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_VEREDA_PONIENTE + PARIS_VEREDA_NORTE_LARGO / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO / 2);
     // Paris - calzada
@@ -215,7 +233,7 @@ export function crearCalle(scene){
     crearCaja(calle, MANZANA_ORIENTE_FRENTE_2, MANZANA_ORIENTE_ALTO_2, MANZANA_ORIENTE_FONDO, 0xF79646, SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_2 / 2, MANZANA_ORIENTE_ALTO_2 / 2, MANZANA_ORIENTE_FONDO + MANZANA_ORIENTE_FONDO / 2);
     agregarObstaculo(SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_2 / 2, MANZANA_ORIENTE_FONDO + MANZANA_ORIENTE_FONDO / 2, MANZANA_ORIENTE_FRENTE_2, MANZANA_ORIENTE_FONDO);
     // Manzana norte - pedazo 1 (poniente de Ahumada)
-    crearCaja(calle, AHUMADA_X_PONIENTE - NORTE_X_PONIENTE, MANZANA_NORTE_ALTO, MANZANA_NORTE_FONDO, 0xE8C547, (NORTE_X_PONIENTE + AHUMADA_X_PONIENTE) / 2,  MANZANA_NORTE_ALTO / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
+    crearCaja(calle, AHUMADA_X_PONIENTE - NORTE_X_PONIENTE, MANZANA_NORTE_ALTO, MANZANA_NORTE_FONDO, 0xE8C547, (NORTE_X_PONIENTE + AHUMADA_X_PONIENTE) / 2, MANZANA_NORTE_ALTO / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
     agregarObstaculo((NORTE_X_PONIENTE + AHUMADA_X_PONIENTE) / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2), AHUMADA_X_PONIENTE - NORTE_X_PONIENTE, MANZANA_NORTE_FONDO);
     // Manzana norte - pedazo 2 
     crearCaja(calle, ESTADO_X_PONIENTE - AHUMADA_X_ORIENTE, MANZANA_NORTE_ALTO, MANZANA_NORTE_FONDO, 0x731DD8, (AHUMADA_X_ORIENTE + ESTADO_X_PONIENTE) / 2, MANZANA_NORTE_ALTO / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
@@ -225,7 +243,7 @@ export function crearCalle(scene){
     agregarObstaculo((ESTADO_X_ORIENTE + NORTE_X_ORIENTE) / 2, -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2), NORTE_X_ORIENTE - ESTADO_X_ORIENTE, MANZANA_NORTE_FONDO);
     // Manzana Hnos Clack sur
     crearCaja(calle, MANZANA_SUR_FRENTE, MANZANA_SUR_ALTO, MANZANA_SUR_FONDO, 0x4BC6B9, -(MANZANA_SUR_FRENTE / 2), MANZANA_SUR_ALTO / 2, MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO + MANZANA_SUR_FONDO / 2);
-    agregarObstaculo(-(MANZANA_SUR_FRENTE / 2),  MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO + MANZANA_SUR_FONDO / 2, MANZANA_SUR_FRENTE, MANZANA_SUR_FONDO);
+    agregarObstaculo(-(MANZANA_SUR_FRENTE / 2), MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO + MANZANA_SUR_FONDO / 2, MANZANA_SUR_FRENTE, MANZANA_SUR_FONDO);
     // Manzana Paris-Londres-Serrano - caja 1
     crearCaja(calle, MANZANA_SURORIENTE_FRENTE_1, MANZANA_SURORIENTE_ALTO, MANZANA_SURORIENTE_FONDO, 0xDBDFAC, SERRANO_ANCHO + MANZANA_SURORIENTE_FRENTE_1 / 2, MANZANA_SURORIENTE_ALTO / 2, SERRANO_LARGO + PARIS_ANCHO + MANZANA_SURORIENTE_FONDO / 2);
     agregarObstaculo(SERRANO_ANCHO + MANZANA_SURORIENTE_FRENTE_1 / 2, SERRANO_LARGO + PARIS_ANCHO + MANZANA_SURORIENTE_FONDO / 2, MANZANA_SURORIENTE_FRENTE_1, MANZANA_SURORIENTE_FONDO);
