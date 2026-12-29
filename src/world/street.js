@@ -4,6 +4,10 @@ import * as THREE from 'three';
 const CALLE_X = 100;
 const CALLE_Z = 50;
 
+// Colores
+const COLOR_VEREDA = 0xB5B0A8;
+const COLOR_CALZADA = 0x3A3A3A;
+
 // Alameda 
 const VEREDA_ALTO = 0.3;
 const CALZADA_ROTACION = -Math.PI / 2;
@@ -43,6 +47,16 @@ const PARIS_LARGO = 47.7;            // desde la fachada oriente de Serrano hast
 const PARIS_VEREDA_ANCHO = 1.26;
 const PARIS_CALZADA_ANCHO = 5;
 const PARIS_ANCHO = PARIS_VEREDA_ANCHO * 2 + PARIS_CALZADA_ANCHO;
+
+const PARIS_SERRANO_A_LONDRES = 74.99;   // de la fachada oriente de Serrano a Londres
+const LONDRES_ANCHO = 10.27;             // en el cruce con París
+const PARIS_DESPUES_LONDRES = 15;        // estimado: cuánto se ve de París al otro lado
+
+// Bordes de París en X (para alargarla hasta Londres)
+const PARIS_X_HUB = SERRANO_ANCHO + PARIS_LARGO;                      // A: donde termina París hoy
+const PARIS_X_LONDRES_PONIENTE = SERRANO_ANCHO + PARIS_SERRANO_A_LONDRES;   // B: empieza Londres
+const PARIS_X_LONDRES_ORIENTE = PARIS_X_LONDRES_PONIENTE + LONDRES_ANCHO;  // C: termina Londres
+const PARIS_X_FIN = PARIS_X_LONDRES_ORIENTE + PARIS_DESPUES_LONDRES;       // D: fin de París
 
 // Angostura calle serrano
 const SERRANO_CALZADA_ANCHO_SUR = 4.48;
@@ -106,7 +120,7 @@ const MANZANA_SUR_FONDO = 145.08;
 const MANZANA_SUR_ALTO = 24;
 
 // Manzana suroriente (Hub): París, Londres, Alonso de Ovalle y Serrano
-const MANZANA_SURORIENTE_FRENTE_NORTE = 74.99;
+const MANZANA_SURORIENTE_FRENTE_NORTE = PARIS_SERRANO_A_LONDRES;
 const MANZANA_SURORIENTE_FRENTE_SUR = 99.11;
 const MANZANA_SURORIENTE_FRENTE_MEDIO = (MANZANA_SURORIENTE_FRENTE_NORTE + MANZANA_SURORIENTE_FRENTE_SUR) / 2;
 const MANZANA_SURORIENTE_FRENTE_1 = (MANZANA_SURORIENTE_FRENTE_NORTE + MANZANA_SURORIENTE_FRENTE_MEDIO) / 2;
@@ -204,6 +218,21 @@ function crearReja(group, xBorde, dir) {
     crearCaja(group, HOJA_ANCHO, REJA_ALTO, REJA_GROSOR, COLOR, xBorde + dir * (HOJA_ANCHO / 2), REJA_ALTO / 2, zSur - REJA_GROSOR / 2);
 }
 
+function crearTramoParis(group, xInicio, xFin) {
+    const tramoLargo = xFin - xInicio;
+    const centroX = (xInicio + xFin) / 2;
+
+    // Paris - vereda norte
+    crearCaja(group, tramoLargo, VEREDA_ALTO, PARIS_VEREDA_ANCHO, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO / 2);
+
+    // Paris - calzada
+    crearPlano(group, tramoLargo, PARIS_CALZADA_ANCHO, COLOR_CALZADA, CALZADA_ROTACION, centroX, -VEREDA_ALTO, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2);
+    agregarPiso(centroX, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2, tramoLargo, PARIS_CALZADA_ANCHO, -VEREDA_ALTO);
+
+    // Paris - vereda sur
+    crearCaja(group, tramoLargo, VEREDA_ALTO, PARIS_VEREDA_ANCHO, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO + PARIS_VEREDA_ANCHO / 2);
+}
+
 export function crearCalle(scene) {
     const calle = new THREE.Group();
     // Alameda - Vereda sur
@@ -257,6 +286,13 @@ export function crearCalle(scene) {
     agregarPiso(SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2, PARIS_LARGO_TOTAL, PARIS_CALZADA_ANCHO, -VEREDA_ALTO);
     // Paris - vereda sur
     crearCaja(calle, PARIS_LARGO_TOTAL, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO + PARIS_VEREDA_ANCHO / 2);
+    
+    crearTramoParis(calle, PARIS_X_HUB, PARIS_X_LONDRES_PONIENTE);        // del Hub a Londres
+    crearTramoParis(calle, PARIS_X_LONDRES_ORIENTE, PARIS_X_FIN);         // después de Londres
+    
+    // Cruce París con Londres
+    crearPlano(calle, LONDRES_ANCHO, PARIS_ANCHO, COLOR_CALZADA, CALZADA_ROTACION, PARIS_X_LONDRES_PONIENTE + LONDRES_ANCHO / 2, -VEREDA_ALTO, SERRANO_LARGO + PARIS_ANCHO / 2);
+    agregarPiso(PARIS_X_LONDRES_PONIENTE + LONDRES_ANCHO / 2, SERRANO_LARGO + PARIS_ANCHO / 2, LONDRES_ANCHO, PARIS_ANCHO, -VEREDA_ALTO);
 
     // Manzana poniente (Minvu)
     crearCaja(calle, MANZANA_PONIENTE_FRENTE, MANZANA_PONIENTE_ALTO, MANZANA_PONIENTE_FONDO, 0xC0504D, -MANZANA_PONIENTE_FRENTE / 2, MANZANA_PONIENTE_ALTO / 2, MANZANA_PONIENTE_FONDO / 2);
