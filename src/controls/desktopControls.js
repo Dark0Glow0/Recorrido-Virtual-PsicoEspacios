@@ -1,7 +1,8 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { LARGO, ANCHO, muebles, interactivos } from '../world/room.js';
-import { obstaculos, LIMITES_CALLE, pisos } from '../world/street.js';
+import { obstaculos, LIMITES_CALLE, pisos, PISO_EMBUDO } from '../world/street.js';
 import * as THREE from 'three';
+import { XYZLoader } from 'three/examples/jsm/Addons.js';
 
 export function crearControlesEscritorio(camera, domElement) {
     const controls = new PointerLockControls(camera, domElement);
@@ -164,5 +165,12 @@ export function moverRig(rig, camera, keys, delta) {
             alturaPiso = p.altura;
         }
     }
+
+    const fraccion = (rig.position.z - PISO_EMBUDO.zInicio) / (PISO_EMBUDO.zFin - PISO_EMBUDO.zInicio);
+    const xDiagonal = PISO_EMBUDO.xAncha + (PISO_EMBUDO.xAngosta - PISO_EMBUDO.xAncha) * fraccion;
+    if (rig.position.z > PISO_EMBUDO.zInicio && rig.position.z < PISO_EMBUDO.zFin && rig.position.x > xDiagonal && rig.position.x < PISO_EMBUDO.xAncha){
+        alturaPiso = 0;
+    }
+
     rig.position.y = alturaPiso;
 }
