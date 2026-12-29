@@ -60,6 +60,11 @@ const EMBUDO_Z_INICIO = EMBUDO_Z_FIN - SERRANO_EMBUDO_LARGO;
 // Hnos Clark
 const HNOS_CLARK_ANCHO = 3.21;
 
+// Rejas del pasaje Hnos. Clark (estimadas con Street View)
+const REJA_ALTO = 2.6;
+const REJA_GROSOR = 0.08;       // grosor de postes, barra y hojas
+const REJA_DIST_BORDE = 0.3;      // cuánto está metida hacia adentro desde cada punta
+
 // Paseos peatonales de la manzana norte
 const AHUMADA_DIST_METRO = 12.10;
 const AHUMADA_ANCHO = 19.73;
@@ -180,6 +185,24 @@ function crearSalidaMetro(padre) {
     padre.add(metro);
 }
 
+function crearReja(group, xBorde, dir) {
+    const zNorte = MANZANA_PONIENTE_FONDO;
+    const zSur = MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO;
+    const zCentro = MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO / 2;
+    const HOJA_ANCHO = HNOS_CLARK_ANCHO / 2;
+    const COLOR = 0x2E6B3F;
+
+    // Postes: altos y delgados, pegados a cada pared
+    crearCaja(group, REJA_GROSOR, REJA_ALTO, REJA_GROSOR, COLOR, xBorde, REJA_ALTO / 2, zNorte + REJA_GROSOR / 2);
+    crearCaja(group, REJA_GROSOR, REJA_ALTO, REJA_GROSOR, COLOR, xBorde, REJA_ALTO / 2, zSur - REJA_GROSOR / 2);
+
+    // Barra de arriba: cruza todo el pasaje
+    crearCaja(group, REJA_GROSOR, REJA_GROSOR, HNOS_CLARK_ANCHO, COLOR, xBorde, REJA_ALTO - REJA_GROSOR / 2, zCentro);
+
+    // Hojas abiertas: se extienden hacia adentro, según dir
+    crearCaja(group, HOJA_ANCHO, REJA_ALTO, REJA_GROSOR, COLOR, xBorde + dir * (HOJA_ANCHO / 2), REJA_ALTO / 2, zNorte + REJA_GROSOR / 2);
+    crearCaja(group, HOJA_ANCHO, REJA_ALTO, REJA_GROSOR, COLOR, xBorde + dir * (HOJA_ANCHO / 2), REJA_ALTO / 2, zSur - REJA_GROSOR / 2);
+}
 
 export function crearCalle(scene) {
     const calle = new THREE.Group();
@@ -209,6 +232,12 @@ export function crearCalle(scene) {
     agregarPiso(SERRANO_VEREDA_PONIENTE + SERRANO_CALZADA_ANCHO_SUR / 2, SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2, SERRANO_CALZADA_ANCHO_SUR, SERRANO_TRAMO2_LARGO, -VEREDA_ALTO);
     // Serrano tramo 2 - vereda oriente
     crearCaja(calle, SERRANO_VEREDA_ORIENTE_SUR, VEREDA_ALTO, SERRANO_TRAMO2_LARGO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE_SUR / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO / 2);
+    // Pasaje Hnos. Clark
+    crearCaja(calle, MANZANA_SUR_FRENTE, VEREDA_ALTO, HNOS_CLARK_ANCHO, 0xB5B0A8, -(MANZANA_SUR_FRENTE / 2), -(VEREDA_ALTO / 2), MANZANA_PONIENTE_FONDO + HNOS_CLARK_ANCHO / 2);
+
+    // Rejas del pasaje Hnos. Clark
+    crearReja(calle, -REJA_DIST_BORDE, -1);                              // Serrano
+    crearReja(calle, -MANZANA_SUR_FRENTE + REJA_DIST_BORDE, 1);          // Arturo Prat
 
 
     const formaEmbudo = new THREE.Shape();
