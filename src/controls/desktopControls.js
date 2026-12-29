@@ -2,7 +2,7 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import { LARGO, ANCHO, muebles, interactivos } from '../world/room.js';
 import { obstaculos, LIMITES_CALLE, pisos, PISO_EMBUDO } from '../world/street.js';
 import * as THREE from 'three';
-import { XYZLoader } from 'three/examples/jsm/Addons.js';
+
 
 export function crearControlesEscritorio(camera, domElement) {
     const controls = new PointerLockControls(camera, domElement);
