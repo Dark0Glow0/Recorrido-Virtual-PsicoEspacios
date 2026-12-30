@@ -281,8 +281,13 @@ export function crearCalle(scene) {
 
     // Pasaje Omer Huet
     crearCaja(calle, OMER_HUET_ANCHO, VEREDA_ALTO, OMER_HUET_LARGO, COLOR_VEREDA, -MANZANA_PONIENTE_FRENTE - OMER_HUET_ANCHO / 2, -(VEREDA_ALTO / 2), OMER_HUET_LARGO / 2);
+    // Pasaje Ahumada
+    crearCaja(calle, AHUMADA_X_ORIENTE - AHUMADA_X_PONIENTE, VEREDA_ALTO, MANZANA_NORTE_FONDO, COLOR_VEREDA, (AHUMADA_X_PONIENTE + AHUMADA_X_ORIENTE) / 2, -(VEREDA_ALTO / 2), -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
+    // Pasaje Estado
+    crearCaja(calle, ESTADO_X_ORIENTE - ESTADO_X_PONIENTE, VEREDA_ALTO, MANZANA_NORTE_FONDO, COLOR_VEREDA, (ESTADO_X_PONIENTE + ESTADO_X_ORIENTE) / 2, -(VEREDA_ALTO / 2), -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
 
 
+    // Embudo Serrano
     const formaEmbudo = new THREE.Shape();
     formaEmbudo.moveTo(EMBUDO_X_ANCHA, -EMBUDO_Z_INICIO);     // punto 1
     formaEmbudo.lineTo(EMBUDO_X_ANCHA, -EMBUDO_Z_FIN);                          // punto 2
