@@ -234,34 +234,19 @@ function crearReja(group, xBorde, dir) {
     crearCaja(group, HOJA_ANCHO, REJA_ALTO, REJA_GROSOR, COLOR, xBorde + dir * (HOJA_ANCHO / 2), REJA_ALTO / 2, zSur - REJA_GROSOR / 2);
 }
 
-function crearTramoParis(group, xInicio, xFin) {
+function crearTramoCalle(group, xInicio, xFin, zInicio, veredaNorteAncho, calzadaAncho, veredaSurAncho) {
     const tramoLargo = xFin - xInicio;
     const centroX = (xInicio + xFin) / 2;
 
-    // Paris - vereda norte
-    crearCaja(group, tramoLargo, VEREDA_ALTO, PARIS_VEREDA_ANCHO, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO / 2);
+    // vereda norte
+    crearCaja(group, tramoLargo, VEREDA_ALTO, veredaNorteAncho, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), zInicio + veredaNorteAncho / 2);
 
-    // Paris - calzada
-    crearPlano(group, tramoLargo, PARIS_CALZADA_ANCHO, COLOR_CALZADA, CALZADA_ROTACION, centroX, -VEREDA_ALTO, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2);
-    agregarPiso(centroX, SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO / 2, tramoLargo, PARIS_CALZADA_ANCHO, -VEREDA_ALTO);
+    // calzada
+    crearPlano(group, tramoLargo, calzadaAncho, COLOR_CALZADA, CALZADA_ROTACION, centroX, -VEREDA_ALTO, zInicio + veredaNorteAncho + calzadaAncho / 2);
+    agregarPiso(centroX, zInicio + veredaNorteAncho + calzadaAncho / 2, tramoLargo, calzadaAncho, -VEREDA_ALTO);
 
-    // Paris - vereda sur
-    crearCaja(group, tramoLargo, VEREDA_ALTO, PARIS_VEREDA_ANCHO, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO + PARIS_VEREDA_ANCHO / 2);
-}
-
-function crearTramoOvalle(group, xInicio, xFin, zInicio) {
-    const tramoLargo = xFin - xInicio;
-    const centroX = (xInicio + xFin) / 2;
-
-    // Ovalle - vereda norte
-    crearCaja(group, tramoLargo, VEREDA_ALTO, OVALLE_VEREDA_NORTE_ANCHO, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), zInicio + OVALLE_VEREDA_NORTE_ANCHO / 2);
-
-    // Ovalle - calzada
-    crearPlano(group, tramoLargo, OVALLE_CALZADA_ANCHO, COLOR_CALZADA, CALZADA_ROTACION, centroX, -VEREDA_ALTO, zInicio + OVALLE_VEREDA_NORTE_ANCHO + OVALLE_CALZADA_ANCHO / 2);
-    agregarPiso(centroX, zInicio + OVALLE_VEREDA_NORTE_ANCHO + OVALLE_CALZADA_ANCHO / 2, tramoLargo, OVALLE_CALZADA_ANCHO, -VEREDA_ALTO);
-
-    // Ovalle - vereda sur
-    crearCaja(group, tramoLargo, VEREDA_ALTO, OVALLE_VEREDA_SUR_ANCHO, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), zInicio + OVALLE_VEREDA_NORTE_ANCHO + OVALLE_CALZADA_ANCHO + OVALLE_VEREDA_SUR_ANCHO / 2);
+    // vereda sur
+    crearCaja(group, tramoLargo, VEREDA_ALTO, veredaSurAncho, COLOR_VEREDA, centroX, -(VEREDA_ALTO / 2), zInicio +veredaNorteAncho + calzadaAncho + veredaSurAncho / 2);
 }
 
 export function crearCalle(scene) {
@@ -306,8 +291,7 @@ export function crearCalle(scene) {
     // Pasaje Estado
     crearCaja(calle, ESTADO_X_ORIENTE - ESTADO_X_PONIENTE, VEREDA_ALTO, MANZANA_NORTE_FONDO, COLOR_VEREDA, (ESTADO_X_PONIENTE + ESTADO_X_ORIENTE) / 2, -(VEREDA_ALTO / 2), -(ALAMEDA_ANCHO_TOTAL + MANZANA_NORTE_FONDO / 2));
     // Calle Ovalle
-    crearTramoOvalle(calle, NORTE_X_PONIENTE, 0, OVALLE_Z_INICIO);
-    crearTramoOvalle(calle, 0, NORTE_X_ORIENTE, OVALLE_Z_INICIO);
+    crearTramoCalle(calle, NORTE_X_PONIENTE, NORTE_X_ORIENTE, OVALLE_Z_INICIO, OVALLE_VEREDA_NORTE_ANCHO, OVALLE_CALZADA_ANCHO, OVALLE_VEREDA_SUR_ANCHO);
 
 
     // Embudo Serrano
@@ -329,8 +313,8 @@ export function crearCalle(scene) {
     // Paris - vereda sur
     crearCaja(calle, PARIS_LARGO_TOTAL, VEREDA_ALTO, PARIS_VEREDA_ANCHO, 0xB5B0A8, SERRANO_ANCHO - SERRANO_VEREDA_ORIENTE + PARIS_LARGO_TOTAL / 2, -(VEREDA_ALTO / 2), SERRANO_LARGO + PARIS_VEREDA_ANCHO + PARIS_CALZADA_ANCHO + PARIS_VEREDA_ANCHO / 2);
 
-    crearTramoParis(calle, PARIS_X_HUB, PARIS_X_LONDRES_PONIENTE);        // del Hub a Londres
-    crearTramoParis(calle, PARIS_X_LONDRES_ORIENTE, PARIS_X_FIN);         // después de Londres
+    crearTramoCalle(calle, PARIS_X_HUB, PARIS_X_LONDRES_PONIENTE, SERRANO_LARGO, PARIS_VEREDA_ANCHO, PARIS_CALZADA_ANCHO, PARIS_VEREDA_ANCHO); // del Hub a Londres
+    crearTramoCalle(calle, PARIS_X_LONDRES_ORIENTE, PARIS_X_FIN, SERRANO_LARGO, PARIS_VEREDA_ANCHO, PARIS_CALZADA_ANCHO, PARIS_VEREDA_ANCHO);         // después de Londres
 
     // Cruce París con Londres
     crearPlano(calle, LONDRES_ANCHO, PARIS_ANCHO, COLOR_CALZADA, CALZADA_ROTACION, PARIS_X_LONDRES_PONIENTE + LONDRES_ANCHO / 2, -VEREDA_ALTO, SERRANO_LARGO + PARIS_ANCHO / 2);
