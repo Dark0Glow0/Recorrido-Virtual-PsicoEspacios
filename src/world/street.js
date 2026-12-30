@@ -145,13 +145,6 @@ const MANZANA_SURORIENTE_FONDO = SERRANO_PARIS_A_OVALLE / 2;
 const MANZANA_SURORIENTE_ALTO = 9;
 
 // Limites
-export const LIMITES_CALLE = {
-    xMin: CALLE_X - MANZANA_PONIENTE_FRENTE,
-    xMax: CALLE_X + SERRANO_ANCHO + MANZANA_ORIENTE_FRENTE_1,
-    zMin: CALLE_Z - VEREDA_SUR_ANCHO,
-    zMax: CALLE_Z + SERRANO_LARGO + SERRANO_CALLE_LARGO + SERRANO_TRAMO2_LARGO
-};
-
 export const PISO_EMBUDO = {
     xAncha: CALLE_X + EMBUDO_X_ANCHA,
     xAngosta: CALLE_X + EMBUDO_X_ANGOSTA,
@@ -161,6 +154,7 @@ export const PISO_EMBUDO = {
 
 export const obstaculos = [];
 export const pisos = [];
+export const camino = [];
 
 function crearPlano(group, medidaX, medidaZ, color, rotX, posX, posY, posZ) {
     const plano = new THREE.Mesh(new THREE.PlaneGeometry(medidaX, medidaZ), new THREE.MeshStandardMaterial({ color: color }));
@@ -179,6 +173,15 @@ function crearCaja(group, medidaX, medidaY, medidaZ, color, posX, posY, posZ) {
 
 function agregarObstaculo(cx, cz, medidaX, medidaZ) {
     obstaculos.push({
+        xMin: CALLE_X + cx - medidaX / 2,
+        xMax: CALLE_X + cx + medidaX / 2,
+        zMin: CALLE_Z + cz - medidaZ / 2,
+        zMax: CALLE_Z + cz + medidaZ / 2
+    });
+}
+
+function agregarCamino(cx, cz, medidaX, medidaZ) {
+    camino.push({
         xMin: CALLE_X + cx - medidaX / 2,
         xMax: CALLE_X + cx + medidaX / 2,
         zMin: CALLE_Z + cz - medidaZ / 2,
@@ -355,6 +358,11 @@ export function crearCalle(scene) {
     agregarObstaculo(SERRANO_ANCHO + MANZANA_SURORIENTE_FRENTE_2 / 2, SERRANO_LARGO + PARIS_ANCHO + MANZANA_SURORIENTE_FONDO + MANZANA_SURORIENTE_FONDO / 2, MANZANA_SURORIENTE_FRENTE_2, MANZANA_SURORIENTE_FONDO);
 
     crearSalidaMetro(calle);
+
+    // Limites
+    agregarCamino((-MANZANA_PONIENTE_FRENTE + SERRANO_ANCHO + 5) / 2, -VEREDA_SUR_ANCHO / 2, SERRANO_ANCHO + 5 + MANZANA_PONIENTE_FRENTE, VEREDA_SUR_ANCHO);
+    agregarCamino(SERRANO_ANCHO / 2, (SERRANO_LARGO + PARIS_ANCHO) / 2, SERRANO_ANCHO, SERRANO_LARGO + PARIS_ANCHO);
+    agregarCamino(PARIS_X_HUB / 2, SERRANO_LARGO + PARIS_ANCHO / 2, PARIS_X_HUB, PARIS_ANCHO);
 
     calle.position.set(CALLE_X, 0, CALLE_Z);
     scene.add(calle);

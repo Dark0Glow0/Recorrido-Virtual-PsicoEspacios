@@ -1,6 +1,6 @@
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { LARGO, ANCHO, muebles, interactivos } from '../world/room.js';
-import { obstaculos, LIMITES_CALLE, pisos, PISO_EMBUDO } from '../world/street.js';
+import { obstaculos, pisos, PISO_EMBUDO, camino } from '../world/street.js';
 import * as THREE from 'three';
 
 
@@ -47,8 +47,21 @@ const X_MIN = -(ANCHO / 2) + RADIO_PERSONA;  // -2.50
 const Z_MAX = (LARGO / 2) - RADIO_PERSONA;   //  1.04
 const Z_MIN = -(LARGO / 2) + RADIO_PERSONA;  // -1.04
 
+function dentroDelCamino(x, z){
+    for (const c of camino){
+        if ( x > c.xMin && x < c.xMax && z > c.zMin && z < c.zMax){
+            return true; 
+        }
+    }
+    return false;
+}
+
 // ¿El punto (x, z) cae dentro de algún obstáculo?
 function chocaConObstaculo(x, z) {
+    if ( x >= 50 && dentroDelCamino(x,z) === false){
+        return true;
+    }
+
     for (const m of muebles) {
         if (
             x > m.xMin - RADIO_PERSONA &&
@@ -150,13 +163,6 @@ export function moverRig(rig, camera, keys, delta) {
         if (rig.position.x < X_MIN) { rig.position.x = X_MIN; }
         if (rig.position.z > Z_MAX) { rig.position.z = Z_MAX; }
         if (rig.position.z < Z_MIN) { rig.position.z = Z_MIN; }
-    }
-    // Límites de la calle: solo si el jugador está en la calle
-    if (rig.position.x >= 50) {
-        if (rig.position.x < LIMITES_CALLE.xMin + RADIO_PERSONA) { rig.position.x = LIMITES_CALLE.xMin + RADIO_PERSONA; }
-        if (rig.position.x > LIMITES_CALLE.xMax - RADIO_PERSONA) { rig.position.x = LIMITES_CALLE.xMax - RADIO_PERSONA; }
-        if (rig.position.z < LIMITES_CALLE.zMin + RADIO_PERSONA) { rig.position.z = LIMITES_CALLE.zMin + RADIO_PERSONA; }
-        if (rig.position.z > LIMITES_CALLE.zMax - RADIO_PERSONA) { rig.position.z = LIMITES_CALLE.zMax - RADIO_PERSONA; }
     }
 
     let alturaPiso = 0;
