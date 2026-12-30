@@ -124,6 +124,7 @@ const MANZANA_OMER_FRENTE = 28.59;
 const MANZANA_OMER_FONDO = 56.09;
 const MANZANA_OMER_ALTO = 12;
 const OMER_HUET_ANCHO = MANZANA_SUR_FRENTE - MANZANA_PONIENTE_FRENTE - MANZANA_OMER_FRENTE;
+const OMER_HUET_LARGO = MANZANA_PONIENTE_FONDO;
 
 const MANZANA_OMER_NORTE_FONDO = MANZANA_PONIENTE_FONDO - MANZANA_OMER_FONDO;
 const MANZANA_OMER_NORTE_ALTO = 24;
@@ -277,6 +278,9 @@ export function crearCalle(scene) {
     // Rejas del pasaje Hnos. Clark
     crearReja(calle, -REJA_DIST_BORDE, -1);                              // Serrano
     crearReja(calle, -MANZANA_SUR_FRENTE + REJA_DIST_BORDE, 1);          // Arturo Prat
+
+    // Pasaje Omer Huet
+    crearCaja(calle, OMER_HUET_ANCHO, VEREDA_ALTO, OMER_HUET_LARGO, COLOR_VEREDA, -MANZANA_PONIENTE_FRENTE - OMER_HUET_ANCHO / 2, -(VEREDA_ALTO / 2), OMER_HUET_LARGO / 2);
 
 
     const formaEmbudo = new THREE.Shape();
